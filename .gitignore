@@ -230,8 +230,7 @@ backend/.env
 backend/*.db
 *.db
 
-# Uploaded resumes
-backend/app/uploads/*
+ 
 
 # Keep the folder but ignore its contents
 !backend/app/uploads/.gitkeep
