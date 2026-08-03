@@ -216,3 +216,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+
+# ==========================
+# AI Resume Analyzer
+# ==========================
+
+# Environment variables
+backend/.env
+
+# SQLite database
+backend/*.db
+*.db
+
+# Uploaded resumes
+backend/app/uploads/*
+
+# Keep the folder but ignore its contents
+!backend/app/uploads/.gitkeep
+
+ 
+# VS Code
+.vscode/
