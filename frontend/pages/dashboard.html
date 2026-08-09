@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dashboard — AI Resume Analyzer</title>
+<meta name="description" content="Track your resume score, job match rate, recommended roles and missing skills in one AI dashboard." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/theme.js"></script>
+</head>
+<body data-page="dashboard" data-title="Dashboard">
+<main class="app-main">
+  <div class="page">
+
+    <!-- Welcome -->
+    <section class="page-head animate-in">
+      <div>
+        <nav class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i><span>Dashboard</span></nav>
+        <h2>Welcome back, Sarah 👋</h2>
+        <p>Your resume improved by 8 points this week. Two high-priority skill gaps remain.</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-outline btn-sm" href="analysis.html"><i class="fa-solid fa-file-lines"></i> View analysis</a>
+        <a class="btn btn-sm" href="upload.html"><i class="fa-solid fa-cloud-arrow-up"></i> Upload resume</a>
+      </div>
+    </section>
+
+    <!-- Statistics cards -->
+    <section class="grid grid-4" id="statsGrid" style="margin-bottom:20px"></section>
+
+    <!-- Scores + activity -->
+    <section class="grid grid-3" style="margin-bottom:20px">
+      <article class="card animate-in">
+        <div class="card-head"><span class="card-title">Resume score</span><span class="badge badge-success">Good</span></div>
+        <div class="ring" style="--val:86"><div class="ring-inner"><div><strong>86</strong><div class="stat-label">out of 100</div></div></div></div>
+        <p style="font-size:13px;margin-top:16px;text-align:center">Structure and impact are strong. Keyword coverage is your biggest lever.</p>
+      </article>
+
+      <article class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Best match score</span><span class="badge">Senior Frontend</span></div>
+        <div class="ring" style="--val:92"><div class="ring-inner"><div><strong>92%</strong><div class="stat-label">Nimbus Labs</div></div></div></div>
+        <a class="btn btn-ghost btn-sm btn-block" style="margin-top:16px" href="recommendations.html">See all matches</a>
+      </article>
+
+      <article class="card animate-in d2">
+        <div class="card-head"><span class="card-title">Weekly activity</span><span class="badge badge-muted">Last 7 days</span></div>
+        <div class="chart-ph" id="activityChart"></div>
+        <div class="chart-legend"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      </article>
+    </section>
+
+    <!-- Recommended jobs + missing skills -->
+    <section class="grid grid-2" style="margin-bottom:20px">
+      <article class="card animate-in">
+        <div class="card-head"><span class="card-title">Recommended jobs</span><a class="link" style="font-size:13px" href="recommendations.html">View all</a></div>
+        <div id="topJobs"></div>
+      </article>
+      <article class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Missing skills</span><a class="link" style="font-size:13px" href="improvement.html">Improve</a></div>
+        <div class="stack" id="missingSkills"></div>
+      </article>
+    </section>
+
+    <!-- Quick actions -->
+    <section class="grid grid-4" style="margin-bottom:20px">
+      <a class="card card-lift animate-in" href="upload.html"><div class="stat-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><h3 style="margin-top:12px;font-size:15px">Upload resume</h3><p style="font-size:13px">PDF or DOCX, up to 10MB.</p></a>
+      <a class="card card-lift animate-in d1" href="analysis.html"><div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div><h3 style="margin-top:12px;font-size:15px">Full analysis</h3><p style="font-size:13px">Skills, experience, AI notes.</p></a>
+      <a class="card card-lift animate-in d2" href="jobs.html"><div class="stat-icon"><i class="fa-solid fa-magnifying-glass"></i></div><h3 style="margin-top:12px;font-size:15px">Search jobs</h3><p style="font-size:13px">Filter by type and level.</p></a>
+      <a class="card card-lift animate-in d3" href="improvement.html"><div class="stat-icon"><i class="fa-solid fa-route"></i></div><h3 style="margin-top:12px;font-size:15px">Career roadmap</h3><p style="font-size:13px">Courses and certifications.</p></a>
+    </section>
+
+    <!-- Recent uploads table -->
+    <section class="card animate-in">
+      <div class="card-head"><span class="card-title">Recent uploads</span><span class="badge badge-muted">3 files</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>File</th><th>Uploaded</th><th>Size</th><th>Score</th><th>Status</th><th></th></tr></thead>
+          <tbody id="uploadsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ from app.models.resume_analysis import ResumeAnalysis
 from app.routers.job_match_router import router as job_match_router
 from fastapi.middleware.cors import CORSMiddleware
 
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -18,7 +19,9 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=".*",
+    allow_origins=[
+        "http://127.0.0.1:5500",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

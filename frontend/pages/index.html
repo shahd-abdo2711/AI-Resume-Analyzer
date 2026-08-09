@@ -1,11 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Resume Analyzer — Smarter Resumes, Better Job Matches</title>
+<meta name="description" content="Upload your resume and let AI agents score it, match you to jobs, reveal missing skills, and build a personalized career roadmap." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/theme.js"></script>
 </head>
 <body>
-    <h1>hello world</h1>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="landing-nav">
+  <div class="container">
+    <a class="brand" style="padding:0" href="index.html"><span class="brand-logo"><i class="fa-solid fa-brain"></i></span><span>Resume<span class="gradient-text">AI</span></span></a>
+    <div class="landing-links">
+      <a href="#features">Features</a>
+      <a href="#ai">About AI</a>
+      <a href="#how">How it works</a>
+      <a href="#testimonials">Testimonials</a>
+    </div>
+    <div class="nav-spacer"></div>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"><i data-theme-icon class="fa-solid fa-moon"></i></button>
+    <a class="btn btn-outline btn-sm hide-sm" href="login.html">Log in</a>
+    <a class="btn btn-sm" href="register.html">Get started</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <div class="animate-in">
+      <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> Powered by AI Agents &amp; RAG</span>
+      <h1 style="margin-top:18px">Your resume, <span class="gradient-text">analyzed by AI</span> in seconds.</h1>
+      <p class="lead">Upload a PDF or DOCX and get an instant score, tailored job matches, missing-skill detection, and a personalized career roadmap — all in one clean workspace.</p>
+      <div class="row">
+        <a class="btn" href="register.html"><i class="fa-solid fa-cloud-arrow-up"></i> Analyze my resume</a>
+        <a class="btn btn-outline" href="dashboard.html"><i class="fa-solid fa-play"></i> View live demo</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-value gradient-text">128k+</div><div class="stat-label">Resumes analyzed</div></div>
+        <div><div class="stat-value gradient-text">94%</div><div class="stat-label">Match accuracy</div></div>
+        <div><div class="stat-value gradient-text">12s</div><div class="stat-label">Average analysis</div></div>
+      </div>
+    </div>
+
+    <div class="card glass hero-card animate-in d2 float">
+      <div class="card-head"><span class="card-title">Analysis report</span><span class="badge badge-success">Completed</span></div>
+      <div class="ring" style="--val:86"><div class="ring-inner"><div><strong>86</strong><div class="stat-label">Resume score</div></div></div></div>
+      <div style="margin-top:20px">
+        <div class="mini-row"><span>Top match · Senior Frontend</span><span class="badge badge-success">92%</span></div>
+        <div class="mini-row"><span>ATS readability</span><span class="badge">Excellent</span></div>
+        <div class="mini-row"><span>Missing skills detected</span><span class="badge badge-warning">5</span></div>
+        <div class="mini-row"><span>Recommended jobs</span><span class="badge">24</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= FEATURES ================= -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>Everything you need to <span class="gradient-text">land the role</span></h2>
+      <p>One workspace that reads your resume, understands the market, and tells you exactly what to fix.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card card-lift animate-in"><div class="feature-icon"><i class="fa-solid fa-file-circle-check"></i></div><h3>Instant resume scoring</h3><p>Structure, keywords, impact statements and ATS readability graded out of 100.</p></article>
+      <article class="card card-lift animate-in d1"><div class="feature-icon"><i class="fa-solid fa-bullseye"></i></div><h3>Smart job matching</h3><p>RAG retrieval over live listings ranks roles by real skill overlap, not keywords.</p></article>
+      <article class="card card-lift animate-in d2"><div class="feature-icon"><i class="fa-solid fa-lightbulb"></i></div><h3>Missing skill detection</h3><p>See the exact gaps between your profile and the jobs you actually want.</p></article>
+      <article class="card card-lift animate-in d3"><div class="feature-icon"><i class="fa-solid fa-route"></i></div><h3>Career roadmap</h3><p>A staged 6-month plan with courses and certifications ranked by impact.</p></article>
+      <article class="card card-lift animate-in d4"><div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Private by design</h3><p>Your documents are encrypted, never used for training, and deletable anytime.</p></article>
+      <article class="card card-lift animate-in d5"><div class="feature-icon"><i class="fa-solid fa-bolt"></i></div><h3>Built for speed</h3><p>Full multi-agent analysis in around 12 seconds, with live progress.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT AI ================= -->
+<section class="section" id="ai" style="background:color-mix(in srgb, var(--primary) 4%, var(--bg))">
+  <div class="container grid grid-2" style="align-items:center">
+    <div>
+      <span class="eyebrow"><i class="fa-solid fa-microchip"></i> About the AI</span>
+      <h2 style="margin:16px 0 14px">Multiple agents, one <span class="gradient-text">career strategist</span></h2>
+      <p>Instead of a single prompt, ResumeAI orchestrates specialized agents. A parser extracts structure, a retrieval agent grounds answers in real job data, an evaluator scores against role rubrics, and an advisor writes the plan.</p>
+      <ul class="stack" style="margin-top:22px">
+        <li class="row"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i><span>Parsing agent — extracts skills, roles, education, projects</span></li>
+        <li class="row"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i><span>RAG agent — grounds matches in an indexed job corpus</span></li>
+        <li class="row"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i><span>Evaluation agent — scores against role-specific rubrics</span></li>
+        <li class="row"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i><span>Advisor agent — writes explanations you can act on</span></li>
+      </ul>
+    </div>
+    <div class="grid" style="gap:16px">
+      <div class="card"><div class="card-head"><span class="card-title">Agent pipeline</span><span class="badge">live</span></div>
+        <div class="mini-row"><span><i class="fa-solid fa-file-import" style="color:var(--primary)"></i> Parse document</span><span class="badge badge-success">done</span></div>
+        <div class="mini-row"><span><i class="fa-solid fa-database" style="color:var(--primary)"></i> Retrieve job context</span><span class="badge badge-success">done</span></div>
+        <div class="mini-row"><span><i class="fa-solid fa-scale-balanced" style="color:var(--primary)"></i> Score &amp; rank</span><span class="badge badge-success">done</span></div>
+        <div class="mini-row"><span><i class="fa-solid fa-pen-nib" style="color:var(--primary)"></i> Generate advice</span><span class="badge badge-warning">running</span></div>
+      </div>
+      <div class="card"><div class="card-head"><span class="card-title">Skill coverage</span></div>
+        <div class="chart-ph"><span data-bar="62"></span><span data-bar="80"></span><span data-bar="45"></span><span data-bar="92"></span><span data-bar="70"></span><span data-bar="55"></span></div>
+        <div class="chart-legend"><span>JS</span><span>React</span><span>TS</span><span>CSS</span><span>Node</span><span>Cloud</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head"><h2>How it works</h2><p>Three steps from upload to a concrete action plan.</p></div>
+    <div class="grid grid-3">
+      <article class="card card-lift"><div class="step-num">1</div><h3>Upload your resume</h3><p>Drop a PDF or DOCX. We parse layout, sections and dates automatically.</p></article>
+      <article class="card card-lift"><div class="step-num">2</div><h3>AI agents analyze</h3><p>Your profile is scored and matched against thousands of live job descriptions.</p></article>
+      <article class="card card-lift"><div class="step-num">3</div><h3>Act on the plan</h3><p>Fix weaknesses, learn the missing skills and apply to the best-fit roles.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section" id="testimonials" style="background:color-mix(in srgb, var(--primary) 4%, var(--bg))">
+  <div class="container">
+    <div class="section-head"><h2>Loved by job seekers</h2><p>People who stopped guessing what recruiters wanted.</p></div>
+    <div class="grid grid-3">
+      <article class="card card-lift"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="quote">“The missing-skills report was brutally honest. Three weeks later I had two senior offers.”</p><div class="row" style="margin-top:16px"><span class="avatar">DL</span><div><strong style="font-size:14px">Daniel Lee</strong><div class="stat-label">Frontend Engineer</div></div></div></article>
+      <article class="card card-lift"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="quote">“The match explanations tell you why a job fits. No other tool does that this clearly.”</p><div class="row" style="margin-top:16px"><span class="avatar">AR</span><div><strong style="font-size:14px">Amina Rahman</strong><div class="stat-label">Data Analyst</div></div></div></article>
+      <article class="card card-lift"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div><p class="quote">“Went from a 61 score to 89 in a weekend by following the roadmap exactly.”</p><div class="row" style="margin-top:16px"><span class="avatar">MK</span><div><strong style="font-size:14px">Marcus Kim</strong><div class="stat-label">Product Designer</div></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="container" style="padding-bottom:20px">
+  <div class="cta-band">
+    <h2>Ready to see your score?</h2>
+    <p style="margin:12px auto 26px;max-width:520px;opacity:.9">Free to start. No credit card. Your first full AI analysis takes about 12 seconds.</p>
+    <a class="btn" href="register.html"><i class="fa-solid fa-arrow-right"></i> Create free account</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" style="padding:0 0 12px" href="index.html"><span class="brand-logo"><i class="fa-solid fa-brain"></i></span><span>Resume<span class="gradient-text">AI</span></span></a>
+        <p style="font-size:14px;max-width:290px">AI agents and RAG that turn your resume into a clear, personalized career plan.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="jobs.html">Job search</a></li><li><a href="improvement.html">Improvement</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#ai">About AI</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#how">How it works</a></li><li><a href="register.html">Careers</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Security</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 ResumeAI. All rights reserved.</span><span>Built for modern job seekers.</span></div>
+  </div>
+</footer>
+
+<script src="../js/app.js"></script>
 </body>
 </html>

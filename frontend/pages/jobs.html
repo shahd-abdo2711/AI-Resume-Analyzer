@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Job Search — AI Resume Analyzer</title>
+<meta name="description" content="Search and filter jobs by type, location, experience level and skills, with AI match scores." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/theme.js"></script>
+</head>
+<body data-page="jobs" data-title="Job Search">
+<main class="app-main">
+  <div class="page">
+
+    <section class="page-head animate-in">
+      <div>
+        <nav class="breadcrumb"><a href="dashboard.html">Dashboard</a><i class="fa-solid fa-chevron-right"></i><span>Job Search</span></nav>
+        <h2>Find your next role</h2>
+        <p id="resultCount">Loading results…</p>
+      </div>
+    </section>
+
+    <!-- Search + filters -->
+    <section class="card animate-in" style="margin-bottom:20px">
+      <div class="input-icon" style="margin-bottom:16px">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input class="input" id="searchInput" type="search" placeholder="Search by title, company or skill (e.g. React)" aria-label="Search jobs" />
+      </div>
+      <div class="grid grid-4">
+        <div class="field" style="margin:0"><label for="filter-type">Job type</label>
+          <select class="select input" id="filter-type"><option value="">All types</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Hybrid</option></select>
+        </div>
+        <div class="field" style="margin:0"><label for="filter-location">Location</label>
+          <select class="select input" id="filter-location"><option value="">Anywhere</option><option>Remote</option><option>San Francisco</option><option>New York</option><option>Austin</option><option>Chicago</option></select>
+        </div>
+        <div class="field" style="margin:0"><label for="filter-level">Experience</label>
+          <select class="select input" id="filter-level"><option value="">Any level</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+        </div>
+        <div class="field" style="margin:0"><label>&nbsp;</label>
+          <button class="btn btn-outline btn-block" id="resetFilters"><i class="fa-solid fa-rotate-left"></i> Reset filters</button>
+        </div>
+      </div>
+      <div class="chips" style="margin-top:16px">
+        <span class="stat-label">Popular skills:</span>
+        <span class="badge">React</span><span class="badge">TypeScript</span><span class="badge">CSS</span><span class="badge">Node.js</span><span class="badge">Accessibility</span>
+      </div>
+    </section>
+
+    <section class="grid grid-2" id="jobsGrid"></section>
+    <nav class="pagination" id="pagination" aria-label="Job results pages"></nav>
+
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script src="../js/jobs.js"></script>
+</body>
+</html>

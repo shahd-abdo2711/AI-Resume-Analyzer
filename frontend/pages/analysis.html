@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resume Analysis — AI Resume Analyzer</title>
+<meta name="description" content="A structured AI breakdown of your resume: skills, education, experience, projects and actionable suggestions." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/theme.js"></script>
+</head>
+<body data-page="analysis" data-title="Resume Analysis">
+<main class="app-main">
+  <div class="page" id="analysisRoot">
+
+    <section class="page-head animate-in">
+      <div>
+        <nav class="breadcrumb"><a href="dashboard.html">Dashboard</a><i class="fa-solid fa-chevron-right"></i><span>Resume Analysis</span></nav>
+        <h2>Sarah_Mitchell_Frontend.pdf</h2>
+        <p>Analyzed Aug 2, 2026 · 4 AI agents · 12.4s processing time</p>
+      </div>
+      <div class="row">
+        <button class="btn btn-outline btn-sm"><i class="fa-solid fa-download"></i> Export PDF</button>
+        <a class="btn btn-sm" href="improvement.html"><i class="fa-solid fa-arrow-trend-up"></i> Improve resume</a>
+      </div>
+    </section>
+
+    <!-- Score summary -->
+    <section class="grid grid-4" style="margin-bottom:20px">
+      <article class="card card-lift animate-in"><div class="stat-label">Overall score</div><div class="stat-value">86<small style="font-size:15px;color:var(--muted)">/100</small></div><div class="progress success" style="margin-top:10px"><span data-progress="86"></span></div></article>
+      <article class="card card-lift animate-in d1"><div class="stat-label">ATS readability</div><div class="stat-value">94<small style="font-size:15px;color:var(--muted)">%</small></div><div class="progress success" style="margin-top:10px"><span data-progress="94"></span></div></article>
+      <article class="card card-lift animate-in d2"><div class="stat-label">Keyword coverage</div><div class="stat-value">68<small style="font-size:15px;color:var(--muted)">%</small></div><div class="progress warning" style="margin-top:10px"><span data-progress="68"></span></div></article>
+      <article class="card card-lift animate-in d3"><div class="stat-label">Impact statements</div><div class="stat-value">81<small style="font-size:15px;color:var(--muted)">%</small></div><div class="progress success" style="margin-top:10px"><span data-progress="81"></span></div></article>
+    </section>
+
+    <div class="grid grid-2" style="margin-bottom:20px">
+      <!-- Personal information -->
+      <article class="card animate-in">
+        <div class="card-head"><span class="card-title">Personal information</span><span class="badge badge-success">Complete</span></div>
+        <div id="profileInfo"></div>
+      </article>
+
+      <!-- AI summary -->
+      <article class="card animate-in d1">
+        <div class="card-head"><span class="card-title">AI summary</span><span class="badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Generated</span></div>
+        <p id="aiSummary" style="color:var(--text);font-size:14px"></p>
+        <div class="chips" style="margin-top:16px">
+          <span class="badge badge-success">Senior-ready</span>
+          <span class="badge badge-warning">Cloud gap</span>
+          <span class="badge">Design systems</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:20px">
+      <!-- Technical skills -->
+      <article class="card animate-in">
+        <div class="card-head"><span class="card-title">Technical skills</span><span class="badge badge-muted">6 detected</span></div>
+        <div class="stack" id="techSkills"></div>
+      </article>
+
+      <!-- Soft skills -->
+      <article class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Soft skills</span><span class="badge badge-muted">6 detected</span></div>
+        <div class="chips" id="softSkills"></div>
+        <div class="card-head" style="margin:22px 0 12px"><span class="card-title">Skill distribution</span></div>
+        <div class="chart-ph" style="height:150px">
+          <span data-bar="92"></span><span data-bar="88"></span><span data-bar="90"></span><span data-bar="64"></span><span data-bar="58"></span><span data-bar="55"></span>
+        </div>
+        <div class="chart-legend"><span>JS</span><span>React</span><span>CSS</span><span>TS</span><span>Node</span><span>Test</span></div>
+      </article>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:20px">
+      <article class="card animate-in"><div class="card-head"><span class="card-title">Experience</span></div><div class="timeline" id="experience"></div></article>
+      <article class="card animate-in d1"><div class="card-head"><span class="card-title">Education</span></div><div class="timeline" id="education"></div></article>
+    </div>
+
+    <!-- Projects -->
+    <section class="card animate-in" style="margin-bottom:20px">
+      <div class="card-head"><span class="card-title">Projects</span><span class="badge badge-muted">2 found</span></div>
+      <div class="grid grid-2" id="projects"></div>
+    </section>
+
+    <!-- AI suggestions -->
+    <section class="card animate-in">
+      <div class="card-head"><span class="card-title">AI suggestions</span><span class="badge"><i class="fa-solid fa-robot"></i> Advisor agent</span></div>
+      <ul id="aiSuggestions"></ul>
+      <a class="btn btn-sm" style="margin-top:18px" href="improvement.html"><i class="fa-solid fa-route"></i> Build my improvement plan</a>
+    </section>
+
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script src="../js/analysis.js"></script>
+</body>
+</html>

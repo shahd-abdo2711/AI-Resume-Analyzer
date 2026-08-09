@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resume Improvement — AI Resume Analyzer</title>
+<meta name="description" content="Close your skill gaps with AI-suggested certifications, courses and a staged career roadmap." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/theme.js"></script>
+</head>
+<body data-page="improvement" data-title="Resume Improvement">
+<main class="app-main">
+  <div class="page">
+
+    <section class="page-head animate-in">
+      <div>
+        <nav class="breadcrumb"><a href="dashboard.html">Dashboard</a><i class="fa-solid fa-chevron-right"></i><span>Resume Improvement</span></nav>
+        <h2>Your improvement plan</h2>
+        <p>Following this plan is projected to raise your score from 86 to 94 within 6 months.</p>
+      </div>
+      <button class="btn btn-sm"><i class="fa-solid fa-bell"></i> Track progress</button>
+    </section>
+
+    <div class="grid grid-2" style="margin-bottom:20px">
+      <!-- Missing skills -->
+      <section class="card animate-in">
+        <div class="card-head"><span class="card-title">Missing skills</span><span class="badge badge-danger">2 high priority</span></div>
+        <div class="stack">
+          <div><div class="row" style="justify-content:space-between"><span style="font-size:14px;font-weight:500">TypeScript (advanced)</span><span class="badge badge-danger">High</span></div><div class="progress danger" style="margin-top:8px"><span data-progress="45"></span></div><p style="font-size:13px;margin-top:6px">Required by 78% of your matched jobs.</p></div>
+          <div><div class="row" style="justify-content:space-between"><span style="font-size:14px;font-weight:500">AWS / cloud fundamentals</span><span class="badge badge-danger">High</span></div><div class="progress danger" style="margin-top:8px"><span data-progress="30"></span></div><p style="font-size:13px;margin-top:6px">Blocking most senior-level roles in your target set.</p></div>
+          <div><div class="row" style="justify-content:space-between"><span style="font-size:14px;font-weight:500">E2E testing (Playwright)</span><span class="badge badge-warning">Medium</span></div><div class="progress warning" style="margin-top:8px"><span data-progress="55"></span></div><p style="font-size:13px;margin-top:6px">Appears in 44% of matched listings.</p></div>
+          <div><div class="row" style="justify-content:space-between"><span style="font-size:14px;font-weight:500">GraphQL</span><span class="badge badge-success">Low</span></div><div class="progress success" style="margin-top:8px"><span data-progress="62"></span></div><p style="font-size:13px;margin-top:6px">Nice to have — small effect on match score.</p></div>
+        </div>
+      </section>
+
+      <!-- Weaknesses -->
+      <section class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Detected weaknesses</span><span class="badge badge-warning">4 issues</span></div>
+        <ul>
+          <li class="row" style="align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)"><i class="fa-solid fa-triangle-exclamation" style="color:var(--warning);margin-top:4px"></i><span style="flex:1;font-size:14px">Summary lacks target keywords such as “design systems” and “performance”.</span></li>
+          <li class="row" style="align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)"><i class="fa-solid fa-triangle-exclamation" style="color:var(--warning);margin-top:4px"></i><span style="flex:1;font-size:14px">Three bullets describe duties instead of measurable outcomes.</span></li>
+          <li class="row" style="align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)"><i class="fa-solid fa-circle-xmark" style="color:var(--danger);margin-top:4px"></i><span style="flex:1;font-size:14px">No cloud or deployment experience listed anywhere.</span></li>
+          <li class="row" style="align-items:flex-start;padding:11px 0"><i class="fa-solid fa-triangle-exclamation" style="color:var(--warning);margin-top:4px"></i><span style="flex:1;font-size:14px">Skills section mixes tools and soft skills — split them for ATS clarity.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Certifications & courses -->
+    <div class="grid grid-2" style="margin-bottom:20px">
+      <section class="card animate-in">
+        <div class="card-head"><span class="card-title">Suggested certifications</span></div>
+        <div class="stack">
+          <div class="mini-row"><div><strong style="font-size:14px">AWS Certified Cloud Practitioner</strong><div class="stat-label">Amazon · 4–6 weeks</div></div><span class="badge badge-danger">High impact</span></div>
+          <div class="mini-row"><div><strong style="font-size:14px">Meta Front-End Developer</strong><div class="stat-label">Coursera · 8 weeks</div></div><span class="badge badge-warning">Medium</span></div>
+          <div class="mini-row"><div><strong style="font-size:14px">IAAP Web Accessibility Specialist</strong><div class="stat-label">IAAP · 10 weeks</div></div><span class="badge badge-success">Differentiator</span></div>
+        </div>
+      </section>
+
+      <section class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Suggested courses</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Course</th><th>Provider</th><th>Length</th><th>Impact</th></tr></thead>
+            <tbody>
+              <tr><td>Total TypeScript</td><td>Matt Pocock</td><td>12h</td><td><span class="badge badge-danger">+6 pts</span></td></tr>
+              <tr><td>AWS for Frontend Devs</td><td>Frontend Masters</td><td>7h</td><td><span class="badge badge-danger">+5 pts</span></td></tr>
+              <tr><td>Testing with Playwright</td><td>Test Automation U</td><td>5h</td><td><span class="badge badge-warning">+3 pts</span></td></tr>
+              <tr><td>Web Performance Deep Dive</td><td>web.dev</td><td>4h</td><td><span class="badge badge-success">+2 pts</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Roadmap + resources -->
+    <div class="grid grid-2">
+      <section class="card animate-in">
+        <div class="card-head"><span class="card-title">Career roadmap</span><span class="badge">6 months</span></div>
+        <div class="timeline">
+          <div class="timeline-item"><strong style="font-size:14px">Month 1 — Fix the resume</strong><p style="font-size:13px">Rewrite summary with target keywords, split skills, quantify 3 bullets.</p></div>
+          <div class="timeline-item"><strong style="font-size:14px">Month 2–3 — Advanced TypeScript</strong><p style="font-size:13px">Ship one typed open-source contribution and refactor a personal project.</p></div>
+          <div class="timeline-item"><strong style="font-size:14px">Month 4 — Cloud fundamentals</strong><p style="font-size:13px">Deploy two apps with CI/CD; pass the AWS Cloud Practitioner exam.</p></div>
+          <div class="timeline-item"><strong style="font-size:14px">Month 5 — Testing &amp; quality</strong><p style="font-size:13px">Add Playwright suites and document coverage improvements.</p></div>
+          <div class="timeline-item"><strong style="font-size:14px">Month 6 — Apply as senior</strong><p style="font-size:13px">Target 85%+ matches; expect a projected score of 94.</p></div>
+        </div>
+      </section>
+
+      <section class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Learning resources</span></div>
+        <div class="grid grid-2">
+          <a class="card card-lift" href="#"><div class="stat-icon"><i class="fa-brands fa-youtube"></i></div><h3 style="font-size:14px;margin-top:10px">Video tracks</h3><p style="font-size:13px">Curated playlists per skill gap.</p></a>
+          <a class="card card-lift" href="#"><div class="stat-icon"><i class="fa-solid fa-book-open"></i></div><h3 style="font-size:14px;margin-top:10px">Docs &amp; guides</h3><p style="font-size:13px">Official references worth reading.</p></a>
+          <a class="card card-lift" href="#"><div class="stat-icon"><i class="fa-solid fa-code"></i></div><h3 style="font-size:14px;margin-top:10px">Practice projects</h3><p style="font-size:13px">Portfolio-ready build briefs.</p></a>
+          <a class="card card-lift" href="#"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><h3 style="font-size:14px;margin-top:10px">Communities</h3><p style="font-size:13px">Where to get feedback fast.</p></a>
+        </div>
+        <div class="card" style="background:var(--primary-soft);border:none;margin-top:16px">
+          <strong style="font-size:13px;color:var(--primary)"><i class="fa-solid fa-wand-magic-sparkles"></i> Advisor note</strong>
+          <p style="font-size:13px;color:var(--text);margin-top:5px">Prioritize TypeScript before cloud — it unlocks 78% of your matched roles versus 41% for AWS.</p>
+        </div>
+      </section>
+    </div>
+
+  </div>
+</main>
+<script src="../js/app.js"></script>
+</body>
+</html>
