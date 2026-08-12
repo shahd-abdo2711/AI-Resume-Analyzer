@@ -22,25 +22,32 @@
       </div>
     </section>
 
-    <!-- Profile header -->
+    
     <section class="card animate-in" style="margin-bottom:20px">
       <div class="profile-head">
-        <div class="avatar-lg">SM</div>
-        <div style="flex:1;min-width:0">
-          <h3 style="font-size:20px">Sarah Mitchell</h3>
-          <p>Frontend Engineer · San Francisco, CA</p>
-          <div class="chips" style="margin-top:10px">
-            <span class="badge badge-success">Pro plan</span>
-            <span class="badge">Score 86</span>
-            <span class="badge badge-muted">Member since 2024</span>
-          </div>
-        </div>
+        <div class="avatar-lg" id="profileInitials">--</div>
+
+<div style="flex:1;min-width:0">
+
+  <h3 style="font-size:20px" id="profileName">
+    Loading...
+  </h3>
+
+  <p>Frontend Engineer · San Francisco, CA</p>
+
+  <div class="chips" style="margin-top:10px">
+    <span class="badge badge-success">Pro plan</span>
+    <span class="badge">Score 86</span>
+    <span class="badge badge-muted">Member since 2024</span>
+  </div>
+
+</div>
         <button class="btn btn-outline btn-sm"><i class="fa-solid fa-camera"></i> Change photo</button>
       </div>
     </section>
 
     <div class="grid grid-2" style="margin-bottom:20px">
-      <!-- Profile info form -->
+     
       <section class="card animate-in">
         <div class="card-head"><span class="card-title">Profile information</span></div>
         <form data-demo data-message="Profile updated">
@@ -52,8 +59,7 @@
           <button class="btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save changes</button>
         </form>
       </section>
-
-      <!-- Uploaded resumes -->
+ 
       <section class="card animate-in d1">
         <div class="card-head"><span class="card-title">Uploaded resumes</span><a class="link" style="font-size:13px" href="upload.html">Upload new</a></div>
         <div class="table-wrap">
@@ -73,7 +79,7 @@
       </section>
     </div>
 
-    <!-- Settings -->
+     
     <section class="card animate-in" id="settings">
       <div class="card-head"><span class="card-title">Settings</span><span class="badge badge-muted">Saved automatically</span></div>
 
