@@ -1,0 +1,5 @@
+Learning Resources and Recommended Courses for AI Engineering:
+- Hugging Face Course: "NLP Course" covering transformers, tokenizers, and model fine-tuning.
+- RAG & Agents: LangChain and LangGraph official documentation and architectural guides.
+- Vector Databases: DeepLearning.AI short courses on Vector Databases and Semantic Search.
+- Python APIs: "FastAPI - From Zero to Production" online tutorials.

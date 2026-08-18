@@ -3,7 +3,11 @@ def chunk_text(text: str, chunk_size: int = 500, overlap: int = 50) -> list:
         return []
     
     chunks = []
-    for i in range(0, len(text), chunk_size - overlap):
+    step = chunk_size - overlap
+    if step <= 0:
+        step = chunk_size  
+        
+    for i in range(0, len(text), step):
         chunk = text[i:i + chunk_size]
         chunks.append(chunk)
         

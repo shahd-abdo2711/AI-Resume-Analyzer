@@ -1,0 +1,13 @@
+Job Title: Frontend Developer
+Role Overview:
+A Frontend Developer builds user-facing features, responsive layouts, and interactive graphical interfaces for web applications, ensuring a seamless user experience.
+
+Key Responsibilities:
+- Translate UI/UX design wireframes into clean, scalable HTML, CSS, and JavaScript code.
+- Connect frontend components with backend RESTful APIs and asynchronous services.
+- Optimize web applications for maximum performance, cross-browser compatibility, and responsiveness.
+
+Required Skills:
+- Languages: HTML5, CSS3, JavaScript (ES6+), TypeScript.
+- Frameworks: React.js, Next.js, or Vue.js.
+- Styling & Tools: Tailwind CSS, Git, Webpack, Vite.

@@ -1,0 +1,13 @@
+Skill: Python and FastAPI
+Description:
+FastAPI is a modern, high-performance web framework for building APIs with Python based on standard Python type hints.
+
+Key Features:
+- Fast performance on par with NodeJS and Go.
+- Automatic interactive documentation using Swagger UI and ReDoc.
+- Robust data validation using Pydantic models.
+- Native support for asynchronous programming (async/await).
+
+Use Cases:
+- Building scalable microservices and REST APIs.
+- Serving machine learning models and AI backend pipelines.

@@ -1,0 +1,14 @@
+Job Title: Cyber Security Analyst / Security Engineer
+Role Overview:
+A Cyber Security Analyst protects an organization's computer networks, systems, and sensitive data from cyber threats, vulnerabilities, and unauthorized access.
+
+Key Responsibilities:
+- Monitor network traffic and security systems for anomalous activity and potential breaches.
+- Conduct vulnerability assessments, penetration testing, and risk analyses.
+- Implement security protocols, firewalls, and encryption standards.
+- Investigate security incidents and coordinate incident response strategies.
+
+Required Skills:
+- Networking & Protocols: TCP/IP, DNS, VPN, Firewalls, IDS/IPS.
+- Tools: Wireshark, Nmap, Metasploit, SIEM tools (Splunk).
+- Certifications (Preferred): CompTIA Security+, CEH (Certified Ethical Hacker).

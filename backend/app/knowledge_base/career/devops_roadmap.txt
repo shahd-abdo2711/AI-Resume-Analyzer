@@ -1,0 +1,12 @@
+Career Roadmap: DevOps & Cloud Engineering Path
+Step 1: Operating Systems and Scripting
+- Master Linux fundamentals, bash scripting, and networking basics (TCP/IP, DNS, HTTP/HTTPS).
+
+Step 2: Version Control and CI/CD Pipelines
+- Learn advanced Git workflows, GitHub Actions, or GitLab CI to automate testing and deployment.
+
+Step 3: Containerization and Orchestration
+- Learn Docker for containerizing applications and Kubernetes for managing container clusters at scale.
+
+Step 4: Infrastructure as Code (IaC) and Cloud Platforms
+- Master cloud providers (AWS, Azure, or GCP) and use Terraform to provision infrastructure automatically.

@@ -1,0 +1,12 @@
+Skill: Docker and Containerization
+Description:
+Docker is a tool designed to make it easier to create, deploy, and run applications by using containers. Containers allow developers to package up an application with all parts it needs (libraries, dependencies) and ship it as one package.
+
+Key Concepts:
+- Dockerfile: A text document that contains all the commands a user could call on the command line to assemble an image.
+- Docker Compose: A tool for defining and running multi-container Docker applications.
+- Kubernetes (K8s): An open-source system for automating deployment, scaling, and management of containerized applications.
+
+Benefits:
+- Eliminates "it works on my machine" issues.
+- Ensures consistency across development, testing, and production environments.

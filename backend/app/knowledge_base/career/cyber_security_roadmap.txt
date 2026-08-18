@@ -1,0 +1,12 @@
+Career Roadmap: Cyber Security Path
+Step 1: IT and Networking Foundations
+- Learn computer networking fundamentals, operating systems (Linux and Windows), and core protocols (TCP/IP, HTTP/HTTPS).
+
+Step 2: Security Fundamentals
+- Understand cryptography, access control models, vulnerability concepts, and gain foundational certifications like CompTIA Security+.
+
+Step 3: Offensive and Defensive Security
+- Choose a specialization: Defensive (Blue Team, SOC analysis, incident response) or Offensive (Red Team, penetration testing, ethical hacking).
+
+Step 4: Advanced Practice and Certifications
+- Master advanced security tools, participate in CTF (Capture The Flag) competitions, and pursue industry certifications.

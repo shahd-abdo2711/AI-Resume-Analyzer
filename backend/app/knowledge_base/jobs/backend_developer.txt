@@ -1,0 +1,14 @@
+Job Title: Backend Developer
+Role Overview:
+A Backend Developer builds and maintains the server-side logic, databases, and APIs that power web applications. They ensure high performance, security, and responsiveness to requests from the frontend.
+
+Key Responsibilities:
+- Design and develop robust server-side applications and RESTful APIs.
+- Manage and optimize relational and non-relational databases.
+- Implement security and data protection protocols.
+- Collaborate with frontend developers and AI engineers for integration.
+
+Required Skills:
+- Programming Languages: Python (FastAPI, Django) or Node.js (Express).
+- Databases: PostgreSQL, MongoDB, Redis.
+- Tools: Docker, Git, Linux, Postman.

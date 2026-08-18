@@ -1,0 +1,14 @@
+Job Title: AI Engineer / LLM Engineer
+Role Overview:
+An AI Engineer designs and deploys intelligent applications leveraging machine learning, deep learning, and Large Language Models (LLMs). They build RAG pipelines, multi-agent systems, and integrate AI capabilities into production software.
+
+Key Responsibilities:
+- Develop Retrieval-Augmented Generation (RAG) systems and agentic workflows.
+- Integrate LLM APIs (Hugging Face, OpenAI, Qwen) into application backends.
+- Optimize prompt engineering, context windows, and vector database retrieval accuracy.
+- Evaluate model performance, response latency, and token efficiency.
+
+Required Skills:
+- Programming Languages: Python, JavaScript.
+- Frameworks & Tools: LangChain, LangGraph, FastAPI, Hugging Face Transformers.
+- Vector Stores & Embeddings: FAISS, ChromaDB, sentence-transformers.

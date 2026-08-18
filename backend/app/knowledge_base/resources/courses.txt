@@ -1,0 +1,5 @@
+Learning Resources and Recommended Courses:
+- Python & FastAPI: "FastAPI - The Complete Course" (Udemy / Online Platforms)
+- Database Design: "Database Design and Management Specialization" (Coursera)
+- System Design: "System Design Interview – An insider's guide" (Book & Online Resources)
+- DevOps Basics: "Docker and Kubernetes Guide for Developers"

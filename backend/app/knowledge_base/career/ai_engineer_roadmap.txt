@@ -1,0 +1,12 @@
+Career Roadmap: AI & LLM Engineering Path
+Step 1: Python and Backend Fundamentals
+- Master advanced Python programming, virtual environments, API development using FastAPI, and asynchronous programming.
+
+Step 2: NLP and Transformer Basics
+- Understand tokenization, text embeddings, vector spaces, and how to utilize pre-trained models via Hugging Face.
+
+Step 3: Building RAG Systems
+- Learn text chunking strategies, embedding generation, vector similarity search, and grounding LLMs with private data.
+
+Step 4: Advanced Agents and Orchestration
+- Master workflow orchestration frameworks like LangChain and LangGraph to build multi-agent applications.

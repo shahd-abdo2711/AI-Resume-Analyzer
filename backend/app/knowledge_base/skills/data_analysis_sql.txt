@@ -1,0 +1,11 @@
+Skill: Advanced SQL and Data Analysis
+Description:
+SQL (Structured Query Language) is the standard language for interacting with relational databases to extract, aggregate, and analyze data to drive business decisions.
+
+Key Concepts:
+- Joins & Subqueries: Combining data across multiple tables (INNER JOIN, LEFT JOIN, etc.).
+- Window Functions: Performing calculations across rows related to the current row (ROW_NUMBER, RANK, SUM over PARTITION).
+- Performance Tuning: Indexing, query optimization, and handling large datasets efficiently.
+
+Use Cases:
+- Business intelligence reporting, metric tracking, and exploratory data analysis.

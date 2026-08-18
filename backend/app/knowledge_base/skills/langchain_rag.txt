@@ -1,0 +1,9 @@
+Skill: Retrieval-Augmented Generation (RAG)
+Description:
+RAG is an architectural pattern that improves LLM response accuracy by fetching relevant external data from a knowledge base and supplying it as context.
+
+Core Pipeline Components:
+- Document Loader & Chunker: Reads source documents and splits them into smaller, context-preserving text chunks.
+- Embedder: Converts text chunks into numerical vector arrays using embedding models (e.g., sentence-transformers).
+- Retriever: Uses similarity metrics (like cosine similarity) to match user queries with the most relevant text chunks.
+- Generator: Combines the retrieved context with the prompt and sends it to the LLM to synthesize a grounded answer.

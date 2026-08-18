@@ -1,0 +1,5 @@
+Learning Resources and Recommended Courses for Cyber Security:
+- Foundations: "CompTIA Security+ Certification Course" (Online platforms and study guides)
+- Practical Hacking Labs: TryHackMe and HackTheBox interactive platforms.
+- Web Security: "The Web Application Hacker's Handbook" (Reference Book).
+- Network Analysis: "Practical Packet Analysis" by Chris Sanders.

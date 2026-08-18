@@ -1,56 +1,73 @@
 import os
-import json
-import re
-from huggingface_hub import InferenceClient
 from dotenv import load_dotenv
+from huggingface_hub import InferenceClient
 
 load_dotenv()
-client = InferenceClient(token=os.getenv("HF_TOKEN"))
+
+client = InferenceClient(
+    token=os.getenv("HF_TOKEN")
+)
+
 
 def build_context_and_generate(query: str, relevant_chunks: list) -> dict:
-    if not relevant_chunks:
-        return {"match_score": 0.0, "match_report": "No relevant information found."}
+    """
+    Build the RAG context from retrieved chunks
+    and generate an answer using the LLM.
+    """
 
+    if not relevant_chunks:
+        return {
+            "answer": "No relevant information found in the knowledge base.",
+            "context": ""
+        }
+
+    # Combine the retrieved chunks into one context
     context = "\n\n---\n\n".join(relevant_chunks)
 
     messages = [
         {
-            "role": "system", 
+            "role": "system",
             "content": (
-                "You are an expert HR assistant. Evaluate the candidate based ONLY on the provided context. "
-                "You MUST respond ONLY with a valid JSON object. "
-                "The JSON object must have exactly two keys: "
-                "'match_score' (a number between 0 and 100 representing how well the context matches the job), and "
-                "'match_report' (a concise text explaining the strengths and missing requirements)."
+                "You are an AI Career Assistant in a job recommendation system. "
+                "Use the provided knowledge base context to answer the user's query. "
+                "The context may contain information about job roles, required skills, "
+                "certifications, courses, career paths, and learning resources. "
+                "Use ONLY the information available in the context. "
+                "Do not invent, assume, or add information that is not supported by the context. "
+                "If the context does not contain enough information, clearly state that. "
+                "Give a clear, concise, and useful answer. "
+                "When possible, organize skills, certifications, courses, or recommendations "
+                "as bullet points."
             )
         },
         {
-            "role": "user", 
-            "content": f"Context (Resume Excerpts):\n{context}\n\nJob Description:\n{query}\n\nProvide the evaluation in strict JSON format:"
+            "role": "user",
+            "content": (
+                f"Knowledge Base Context:\n{context}\n\n"
+                f"User Query:\n{query}\n\n"
+                "Answer based only on the provided knowledge base."
+            )
         }
     ]
 
-    response = client.chat_completion(
-        messages=messages,
-        model="Qwen/Qwen2.5-7B-Instruct",
-        max_tokens=300,
-        temperature=0.1
-    )
-    
-    output_text = response.choices[0].message.content.strip()
-    
     try:
-        match = re.search(r'```(?:json)?\s*(\{.*?\})\s*```', output_text, re.DOTALL)
-        if match:
-            output_text = match.group(1)
-        
-        result = json.loads(output_text)
+        response = client.chat_completion(
+            messages=messages,
+            model="Qwen/Qwen2.5-7B-Instruct",
+            max_tokens=300,
+            temperature=0.1
+        )
+
+        answer = response.choices[0].message.content.strip()
+
         return {
-            "match_score": float(result.get("match_score", 0.0)),
-            "match_report": str(result.get("match_report", "No report generated."))
+            "answer": answer,
+            "context": context
         }
+
     except Exception as e:
         return {
-            "match_score": 0.0,
-            "match_report": output_text
+            "answer": "Error generating answer.",
+            "context": context,
+            "error": str(e)
         }

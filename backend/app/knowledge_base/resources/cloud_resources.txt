@@ -1,0 +1,5 @@
+Learning Resources and Recommended Courses for DevOps and Cloud:
+- Linux & Networking: "Linux Administration Bootcamp" (Udemy / Linux Foundation)
+- CI/CD & GitHub Actions: Official GitHub Actions Documentation and tutorials.
+- Containerization: "Docker Mastery: with Kubernetes from a Docker Captain" (Online Course)
+- Infrastructure as Code: "Terraform Up and Running" (Book by Yevgeniy Brikman)

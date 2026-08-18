@@ -1,0 +1,14 @@
+Job Title: Mobile Application Developer (Flutter / React Native)
+Role Overview:
+A Mobile Developer builds cross-platform or native applications for iOS and Android devices, focusing on smooth user experiences, offline capabilities, and high performance.
+
+Key Responsibilities:
+- Design and develop mobile applications using Flutter (Dart) or React Native (JavaScript/TypeScript).
+- Integrate mobile apps with RESTful APIs, GraphQL, and cloud backend services (Firebase, AWS).
+- Optimize app rendering speed, memory usage, and battery consumption.
+- Publish and maintain apps on Google Play Store and Apple App Store.
+
+Required Skills:
+- Frameworks: Flutter, Dart, React Native, State Management (Provider, Bloc, Redux).
+- Tools: Android Studio, Xcode, Git, Postman.
+- Concepts: Local storage (SQLite, Hive), push notifications, mobile security.
