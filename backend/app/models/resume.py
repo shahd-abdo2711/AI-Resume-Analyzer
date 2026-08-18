@@ -10,8 +10,8 @@ class Resume(Base):
     user_id = Column(Integer, ForeignKey("users.id")) 
     file_path = Column(String)  
     extracted_text = Column(Text) 
-    analysis_result = Column(Text)  
     created_at = Column(DateTime, default=func.now()) 
 
     owner = relationship("User", back_populates="resumes")
-    recommendations = relationship("Recommendation", back_populates="resume")
+    analysis = relationship("ResumeAnalysis", back_populates="resume", uselist=False)
+    job_matches = relationship("JobMatch", back_populates="resume")

@@ -3,16 +3,15 @@ from datetime import datetime
 from typing import Optional
 
 class ResumeBase(BaseModel):
-    file_path: Optional[str] = None
-    extracted_text: Optional[str] = None
-    analysis_result: Optional[str] = None
-
-class ResumeCreate(BaseModel):
     user_id: int
+    file_path: str
+    extracted_text: Optional[str] = None
+
+class ResumeCreate(ResumeBase):
+    pass
 
 class ResumeResponse(ResumeBase):
     id: int
-    user_id: int
     created_at: datetime
 
     class Config:

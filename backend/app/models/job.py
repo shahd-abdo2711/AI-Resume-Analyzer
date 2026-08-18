@@ -12,4 +12,4 @@ class Job(Base):
     requirements = Column(Text)
     created_at = Column(DateTime, default=func.now())
 
-    recommendations = relationship("Recommendation", back_populates="job")
+    job_matches = relationship("JobMatch", back_populates="job")
