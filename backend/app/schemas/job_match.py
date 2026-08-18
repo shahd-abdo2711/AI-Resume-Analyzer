@@ -1,18 +1,16 @@
 from pydantic import BaseModel
-from datetime import datetime
-
+from typing import Optional
 class JobMatchBase(BaseModel):
+    match_score: Optional[int] = None
+    missing_skills: Optional[str] = None
+    strengths: Optional[str] = None
+    recommendations: Optional[str] = None
+class JobMatchCreate(JobMatchBase):
     resume_id: int
     job_id: int
-    match_score: float
-    match_report: str
-
-class JobMatchCreate(JobMatchBase):
-    pass
-
 class JobMatchResponse(JobMatchBase):
     id: int
-    created_at: datetime
-
+    resume_id: int
+    job_id: int
     class Config:
-        from_attributes = True  
+        from_attributes = True

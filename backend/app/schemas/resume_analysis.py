@@ -1,16 +1,14 @@
 from pydantic import BaseModel
-from datetime import datetime
-
+from typing import Optional
 class ResumeAnalysisBase(BaseModel):
-    resume_id: int
-    analysis_result: str
-
+    summary: Optional[str] = None
+    skills: Optional[str] = None
+    education: Optional[str] = None
+    experience: Optional[str] = None
 class ResumeAnalysisCreate(ResumeAnalysisBase):
-    pass
-
+    resume_id: int
 class ResumeAnalysisResponse(ResumeAnalysisBase):
     id: int
-    created_at: datetime
-
+    resume_id: int
     class Config:
         from_attributes = True
