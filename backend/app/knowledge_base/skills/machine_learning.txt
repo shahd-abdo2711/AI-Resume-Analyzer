@@ -1,0 +1,8 @@
+Skill: Machine Learning
+Description:
+Machine Learning is a subset of AI that enables systems to learn and improve from experience without being explicitly programmed.
+
+Key Concepts:
+- Supervised Learning: Regression, Classification (e.g., predicting house prices, spam detection).
+- Unsupervised Learning: Clustering, Dimensionality Reduction (e.g., customer segmentation).
+- Model Evaluation: Accuracy, Precision, Recall, F1-Score, Cross-validation.

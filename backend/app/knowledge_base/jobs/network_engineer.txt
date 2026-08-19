@@ -1,0 +1,14 @@
+Job Title: Network Engineer
+Role Overview:
+A Network Engineer designs, implements, and manages computer networks, ensuring secure, reliable, and efficient communication infrastructure across organizations.
+
+Key Responsibilities:
+- Design and test computer network configurations and architectures.
+- Configure routers and switches, focusing on VLANs, trunking, and DHCP relays.
+- Implement advanced routing protocols and route summarization.
+- Troubleshoot network connectivity and secure data pipelines.
+
+Required Skills:
+- Networking Concepts: OSI Model, TCP/IP, Subnetting.
+- Tools: Cisco Packet Tracer, Wireshark, Cisco IOS CLI.
+- Certifications: CCNA, CCNP (Preferred).

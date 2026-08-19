@@ -1,0 +1,13 @@
+Job Title: Game Developer
+Role Overview:
+A Game Developer writes the code that brings video games to life. They work on game mechanics, graphics rendering, artificial intelligence, and multiplayer networking.
+
+Key Responsibilities:
+- Translate design ideas into functional game code.
+- Optimize game physics, rendering, and performance.
+- Fix bugs and troubleshoot issues in the game engine.
+
+Required Skills:
+- Languages: C++, C#.
+- Game Engines: Unity, Unreal Engine.
+- Concepts: 3D Mathematics, Game Physics, Object-Oriented Programming (OOP).

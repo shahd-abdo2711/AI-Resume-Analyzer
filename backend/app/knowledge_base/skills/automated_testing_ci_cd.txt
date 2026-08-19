@@ -1,0 +1,8 @@
+Skill: Automated Testing and CI/CD
+Description:
+Automated testing uses software tools to run tests on source code. Continuous Integration/Continuous Deployment (CI/CD) automates the delivery of that code to production.
+
+Key Concepts:
+- Unit Testing: Testing individual functions or components.
+- Integration Testing: Testing how different modules work together.
+- E2E (End-to-End) Testing: Simulating real user scenarios across the entire application stack.

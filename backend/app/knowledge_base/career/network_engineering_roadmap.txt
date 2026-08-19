@@ -1,0 +1,12 @@
+Career Roadmap: Network Engineering Path
+Step 1: Networking Fundamentals
+- Understand the OSI model, IP addressing, subnetting, and basic network topologies.
+
+Step 2: Hands-on Device Configuration
+- Practice router and switch settings via Cisco IOS CLI commands. Master VLANs, trunking, and basic routing.
+
+Step 3: Advanced Routing and Security
+- Learn dynamic routing protocols (OSPF, EIGRP), route summarization, and firewall configurations.
+
+Step 4: Professional Certification
+- Obtain industry-recognized certifications such as the Cisco Certified Network Associate (CCNA) to validate your practical skills.

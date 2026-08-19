@@ -1,0 +1,12 @@
+Career Roadmap: Data Science Path
+Step 1: Mathematics and Statistics
+- Build a strong foundation in linear algebra, calculus, and probability.
+
+Step 2: Programming and Data Manipulation
+- Master Python, SQL, and libraries like Pandas and NumPy for cleaning data.
+
+Step 3: Machine Learning
+- Learn Scikit-learn for traditional ML, then move to Deep Learning with TensorFlow or PyTorch.
+
+Step 4: Portfolio and Projects
+- Participate in Kaggle competitions and build end-to-end data projects deployed via Streamlit.

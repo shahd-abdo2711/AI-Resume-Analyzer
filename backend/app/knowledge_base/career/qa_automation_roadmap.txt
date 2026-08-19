@@ -1,0 +1,12 @@
+Career Roadmap: QA Automation Path
+Step 1: Manual Testing Fundamentals
+- Understand test cases, bug lifecycles, and agile methodologies.
+
+Step 2: Programming Basics
+- Learn Python or JavaScript specifically for scripting.
+
+Step 3: Test Automation Tools
+- Master Selenium for web apps, Appium for mobile, and Postman for APIs.
+
+Step 4: CI/CD Integration
+- Learn to run automated tests in Jenkins or GitHub Actions on every code commit.

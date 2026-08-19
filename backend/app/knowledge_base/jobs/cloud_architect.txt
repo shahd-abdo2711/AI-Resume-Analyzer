@@ -1,0 +1,13 @@
+Job Title: Cloud Architect
+Role Overview:
+A Cloud Architect oversees a company's cloud computing strategy. This includes cloud adoption plans, application design, and cloud management and monitoring.
+
+Key Responsibilities:
+- Design highly available, scalable, and secure cloud architectures.
+- Migrate legacy on-premise applications to the cloud.
+- Estimate cloud infrastructure costs and optimize resource usage.
+
+Required Skills:
+- Cloud Platforms: AWS, Microsoft Azure, Google Cloud Platform (GCP).
+- Infrastructure as Code (IaC): Terraform, AWS CloudFormation.
+- Concepts: Microservices, Serverless computing, Load balancing, Disaster recovery.

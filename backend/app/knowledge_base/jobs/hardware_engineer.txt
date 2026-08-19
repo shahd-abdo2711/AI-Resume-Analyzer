@@ -1,0 +1,13 @@
+Job Title: Hardware / Embedded Systems Engineer
+Role Overview:
+A Hardware Engineer designs, develops, and simulates computer hardware components, microprocessors, and embedded systems, bridging the gap between software and physical devices.
+
+Key Responsibilities:
+- Model and simulate computer hardware components (e.g., pipelined MIPS CPUs, 32-bit ALUs).
+- Write and debug hardware description logic for processing units and registers.
+- Develop low-level software and firmware using C and C++.
+
+Required Skills:
+- Hardware Description Languages: VHDL, Verilog, SystemVerilog.
+- Programming Languages: C++, C.
+- Simulation Tools: ModelSim, FPGA design suites.

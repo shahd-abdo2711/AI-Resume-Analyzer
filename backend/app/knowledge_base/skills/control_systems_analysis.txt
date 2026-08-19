@@ -1,0 +1,11 @@
+Skill: Control Systems Analysis and Simulation
+Description:
+Control systems engineering involves analyzing and tuning dynamic systems using mathematical models to achieve desired behaviors, heavily utilized in industrial automation, robotics, and electrical engineering.
+
+Key Concepts:
+- PID Controller Tuning: Adjusting proportional, integral, and derivative values for optimal system response.
+- System Modeling: Evaluating transfer functions, Bode plots, and State-Space representations.
+- Applications: Motor control, fluid level control (e.g., Water Tank level control).
+
+Tools Used:
+- MATLAB and Simulink for modeling, simulation, and analyzing responses.

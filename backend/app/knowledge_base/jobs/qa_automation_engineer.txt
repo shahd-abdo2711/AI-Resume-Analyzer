@@ -1,0 +1,13 @@
+Job Title: QA Automation Engineer (Quality Assurance)
+Role Overview:
+A QA Automation Engineer writes scripts and creates automated testing environments for applications to ensure software quality, performance, and security before release.
+
+Key Responsibilities:
+- Design and execute automated test scripts for web, mobile, and API applications.
+- Integrate automated testing into CI/CD pipelines.
+- Identify, record, and document thoroughly track bugs.
+
+Required Skills:
+- Languages: Python, Java, or JavaScript.
+- Testing Frameworks: Selenium, Cypress, PyTest, JUnit, Postman.
+- Tools: Git, Jenkins, GitHub Actions.

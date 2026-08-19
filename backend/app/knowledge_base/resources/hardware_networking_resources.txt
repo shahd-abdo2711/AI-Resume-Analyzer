@@ -1,0 +1,5 @@
+Learning Resources and Tools for Hardware and Engineering:
+- Digital Logic & Architecture: "Digital Design and Computer Architecture" (Textbook) for understanding MIPS pipelines and ALUs.
+- Hardware Simulation: Official ModelSim tutorials for debugging Verilog and VHDL hardware descriptions.
+- Networking Labs: Cisco Packet Tracer for building and testing virtual network configurations and VLANs.
+- Control Systems: MATLAB & Simulink official documentation for State-Space equations and PID tuning.

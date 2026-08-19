@@ -1,0 +1,13 @@
+Job Title: UI/UX Designer
+Role Overview:
+A UI/UX Designer focuses on the user experience (UX) and user interface (UI) of digital products. They ensure applications are intuitive, accessible, and visually appealing.
+
+Key Responsibilities:
+- Conduct user research and evaluate user feedback.
+- Create wireframes, storyboards, user flows, and site maps.
+- Design graphic user interface elements (menus, tabs, widgets).
+
+Required Skills:
+- Design Tools: Figma, Adobe XD, Sketch.
+- Concepts: Color theory, Typography, Information Architecture, Wireframing, Prototyping.
+- Soft Skills: Empathy, User-centric mindset.

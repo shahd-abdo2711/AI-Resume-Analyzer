@@ -1,0 +1,14 @@
+Job Title: Data Scientist
+Role Overview:
+A Data Scientist analyzes and interprets complex digital data to help organizations make better decisions. They build predictive models and machine learning algorithms to uncover hidden patterns.
+
+Key Responsibilities:
+- Clean, process, and analyze large datasets (Big Data).
+- Develop predictive models and machine learning algorithms.
+- Create data visualizations and dashboards to communicate findings to stakeholders.
+
+Required Skills:
+- Languages: Python, R, SQL.
+- Libraries: Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch.
+- Tools: Jupyter, Tableau, PowerBI.
+- Concepts: Statistics, Probability, Data Mining.

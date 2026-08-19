@@ -1,0 +1,6 @@
+Learning Resources for Various Tech Roles:
+- Data Science: "Machine Learning Specialization" by Andrew Ng (Coursera), Kaggle datasets.
+- Cloud Architecture: "AWS Certified Solutions Architect" courses by Stephane Maarek (Udemy).
+- QA Automation: "Selenium Webdriver with Java/Python" tutorials, ISTQB Foundation Level syllabus.
+- UI/UX Design: "Google UX Design Professional Certificate" (Coursera).
+- Game Development: Official Unity Learn platform, Unreal Engine documentation.
