@@ -238,3 +238,5 @@ backend/*.db
  
 # VS Code
 .vscode/
+
+test_run.py

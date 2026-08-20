@@ -6,7 +6,7 @@ from app.rag.generator import build_context_and_generate
 
 
 def run_rag(query: str) -> dict:
-    base_dir = "knowledge_base"
+    base_dir = "app/knowledge_base"
     base_path = Path(base_dir)
     
     if not base_path.exists():
