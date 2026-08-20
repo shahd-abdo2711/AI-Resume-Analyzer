@@ -4,7 +4,7 @@ from docx import Document
 
 def extract_text(file_path: str):
 
-    if file_path.endswith(".pdf"):
+    if file_path.lower().endswith(".pdf"):
 
         text = ""
 
@@ -17,7 +17,7 @@ def extract_text(file_path: str):
 
         return text
 
-    elif file_path.endswith(".docx"):
+    elif file_path.lower().endswith(".docx"):
 
         doc = Document(file_path)
 

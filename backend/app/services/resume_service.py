@@ -42,6 +42,13 @@ class ResumeService:
         # Extract text
         extracted_text = extract_text(file_path)
 
+        # Check if text was successfully extracted
+        if not extracted_text or not extracted_text.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Could not extract text from the uploaded resume."
+            )
+
         # AI Analysis
         analysis = self.resume_agent.analyze_resume(extracted_text)
 
@@ -173,3 +180,4 @@ class ResumeService:
             )
 
         return analysis
+        

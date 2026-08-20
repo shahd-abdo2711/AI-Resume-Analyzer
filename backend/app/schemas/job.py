@@ -30,3 +30,17 @@ class JobUpdate(BaseModel):
     description: str
     required_skills: str
     experience_level: str    
+class JobRecommendation(BaseModel):
+    id: int
+    title: str
+    company: str
+    location: str
+    description: str
+    required_skills: str
+    experience_level: str
+
+    match_score: int
+
+    missing_skills: list
+    strengths: list
+    recommendations: list
