@@ -4,20 +4,17 @@ from app.rag.embedder import create_embeddings
 from app.rag.retriever import retrieve_relevant_chunks
 from app.rag.generator import build_context_and_generate
 
+_all_chunks = None
+_embeddings = None
 
-def run_rag(query: str) -> dict:
-    base_dir = "app/knowledge_base"
-    base_path = Path(base_dir)
-    
+
+def _load_knowledge_base():
+    base_path = Path("app/knowledge_base")
+
     if not base_path.exists():
-        return {
-            "answer": "Knowledge base directory not found.",
-            "context": ""
-        }
+        return [], None
 
     all_chunks = []
-    
-    # 1. قراءة الملفات من الفولدرات الفرعية (jobs, skills, career, resources) وتقطيعها
     for folder in base_path.iterdir():
         if folder.is_dir():
             for file_path in folder.glob("*.*"):
@@ -25,32 +22,34 @@ def run_rag(query: str) -> dict:
                     try:
                         with open(file_path, 'r', encoding='utf-8') as f:
                             text = f.read()
-                            file_chunks = chunk_text(text)
-                            all_chunks.extend(file_chunks)
+                            all_chunks.extend(chunk_text(text))
                     except Exception as e:
                         print(f"Error reading {file_path}: {e}")
 
     if not all_chunks:
+        return [], None
+
+    embeddings = create_embeddings(all_chunks)
+    return all_chunks, embeddings
+
+
+def run_rag(query: str) -> dict:
+    global _all_chunks, _embeddings
+
+    if _all_chunks is None:
+        _all_chunks, _embeddings = _load_knowledge_base()
+
+    if not _all_chunks:
         return {
             "answer": "No documents found in knowledge base.",
             "context": ""
         }
 
-    # 2. عمل Embeddings لكل الـ chunks
-    embeddings = create_embeddings(all_chunks)
-
-    # 3. استرجاع أهم الأجزاء المطابقة لسؤال المستخدم
     relevant_chunks = retrieve_relevant_chunks(
         query,
-        all_chunks,
-        embeddings,
+        _all_chunks,
+        _embeddings,
         top_k=2
     )
 
-    # 4. بناء الـ Context وتوليد الإجابة
-    result = build_context_and_generate(
-        query,
-        relevant_chunks
-    )
-
-    return result
+    return build_context_and_generate(query, relevant_chunks)
