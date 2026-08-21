@@ -21,7 +21,6 @@ def build_context_and_generate(query: str, relevant_chunks: list) -> dict:
             "context": ""
         }
 
-    # Combine the retrieved chunks into one context
     context = "\n\n---\n\n".join(relevant_chunks)
 
     messages = [
@@ -53,12 +52,17 @@ def build_context_and_generate(query: str, relevant_chunks: list) -> dict:
     try:
         response = client.chat_completion(
             messages=messages,
-            model="Qwen/Qwen2.5-7B-Instruct",
+            model="meta-llama/Llama-3.1-8B-Instruct",  # تم التغيير هنا
             max_tokens=300,
             temperature=0.1
         )
 
-        answer = response.choices[0].message.content.strip()
+        content = response.choices[0].message.content
+
+        if content is None:
+            answer = "Sorry, the model returned an empty response. Please try again."
+        else:
+            answer = content.strip()
 
         return {
             "answer": answer,
@@ -66,6 +70,7 @@ def build_context_and_generate(query: str, relevant_chunks: list) -> dict:
         }
 
     except Exception as e:
+        print(f"\n🚨 HuggingFace Error Details: {str(e)}\n")
         return {
             "answer": "Error generating answer.",
             "context": context,
