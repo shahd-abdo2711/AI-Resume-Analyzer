@@ -11,7 +11,7 @@ from app.repositories.job_repository import JobRepository
 from app.repositories.resume_repository import ResumeRepository
 from app.utils.matching import calculate_match_score
 
-# 1. استدعاء دالة الـ RAG اللي إنتي لسه معدلاها
+
 from app.rag.main_pipeline import run_rag
 
 
@@ -61,7 +61,7 @@ class JobMatchService:
                 detail="Job not found"
             )
 
-        # AI Matching (ده الشغل الأساسي بتاع صحبتك)
+        # AI Matching 
         ai_response = self.job_match_agent.match(
             resume.extracted_text,
             job.description
@@ -112,45 +112,38 @@ class JobMatchService:
         else:
             score = max(ai_ratio_score, calc_score)
 
-        # =========================================================
-        # بداية الدمج مع الـ RAG بتاعك 
-        # =========================================================
         
-        # بنجهز قايمة الترشيحات اللي راجعة من الموديل الأولاني
         recommendations = result.get("recommendations", [])
         if not isinstance(recommendations, list):
             recommendations = [recommendations]
 
-        # بنسأل: هل اليوزر ده عنده مهارات ناقصة؟
+        
         if missing:
-            # لو عنده، بنجمع المهارات دي في سطر واحد
+            
             missing_skills_str = ", ".join(missing)
             
-            # بنعمل السؤال الأوتوماتيك اللي هيتبعت للـ RAG
+            
             rag_query = f"I am missing skills in {missing_skills_str}, what should I do? What are the recommended resources or roadmap?"
             
             print(f"⏳ Running RAG Pipeline for missing skills: {missing_skills_str}...")
             
-            # هنا بننادي على الكود بتاعك!
+           
             rag_result = run_rag(rag_query) 
             rag_answer = rag_result.get("answer", "")
 
-            # لو الموديل رجع إجابة سليمة، بنضيفها كـ "نصيحة إضافية" في الترشيحات
+        
             if rag_answer and "Error" not in rag_answer and "Sorry" not in rag_answer:
                 recommendations.append(f"AI Career Advisor (RAG): {rag_answer}")
                 
-        # =========================================================
-        # نهاية الدمج
-        # =========================================================
-
-        # Save Match (الحفظ في الداتا بيز)
+        
+        # Save Match 
         job_match = JobMatch(
             resume_id=resume.id,
             job_id=job.id,
             match_score=score,
             missing_skills=json.dumps(missing),
             strengths=json.dumps(strengths),
-            # بنحفظ الترشيحات بعد ما ضفنا عليها إجابة الـ RAG
+            
             recommendations=json.dumps(recommendations) 
         )
 
