@@ -1,10 +1,27 @@
-from pydantic import BaseModel
-class UserBase(BaseModel):
+
+from pydantic import BaseModel, EmailStr
+
+
+class UserCreate(BaseModel):
     full_name: str
-    email: str
-class UserCreate(UserBase):
+    email: EmailStr
     password: str
-class UserResponse(UserBase):
+
+
+class UserResponse(BaseModel):
     id: int
+    full_name: str
+    email: EmailStr
+
     class Config:
         from_attributes = True
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str        
+

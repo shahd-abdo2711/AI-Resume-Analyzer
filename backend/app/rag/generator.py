@@ -8,7 +8,6 @@ client = InferenceClient(
     token=os.getenv("HF_TOKEN")
 )
 
-
 def build_context_and_generate(query: str, relevant_chunks: list) -> dict:
     """
     Build the RAG context from retrieved chunks
@@ -27,16 +26,13 @@ def build_context_and_generate(query: str, relevant_chunks: list) -> dict:
         {
             "role": "system",
             "content": (
-                "You are an AI Career Assistant in a job recommendation system. "
-                "Use the provided knowledge base context to answer the user's query. "
-                "The context may contain information about job roles, required skills, "
-                "certifications, courses, career paths, and learning resources. "
-                "Use ONLY the information available in the context. "
-                "Do not invent, assume, or add information that is not supported by the context. "
-                "If the context does not contain enough information, clearly state that. "
-                "Give a clear, concise, and useful answer. "
-                "When possible, organize skills, certifications, courses, or recommendations "
-                "as bullet points."
+                "You are an AI Career Assistant. "
+                "Use ONLY the provided knowledge base to answer the user. "
+                "FORMATTING RULES:\n"
+                "1. Provide a step-by-step 'Study Roadmap'.\n"
+                "2. Provide specific 'Recommended Resources' (courses, books, tools).\n"
+                "3. Do NOT include conversational filler, greetings, or repeat the missing skills.\n"
+                "4. Keep the steps and resources concise and organized in bullet points."
             )
         },
         {
@@ -44,7 +40,7 @@ def build_context_and_generate(query: str, relevant_chunks: list) -> dict:
             "content": (
                 f"Knowledge Base Context:\n{context}\n\n"
                 f"User Query:\n{query}\n\n"
-                "Answer based only on the provided knowledge base."
+                "Provide the Roadmap and Resources based on the context."
             )
         }
     ]
@@ -52,7 +48,7 @@ def build_context_and_generate(query: str, relevant_chunks: list) -> dict:
     try:
         response = client.chat_completion(
             messages=messages,
-            model="meta-llama/Llama-3.1-8B-Instruct",  # تم التغيير هنا
+            model="meta-llama/Llama-3.1-8B-Instruct",
             max_tokens=300,
             temperature=0.1
         )

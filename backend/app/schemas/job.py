@@ -1,15 +1,34 @@
 from pydantic import BaseModel
-from typing import Optional
-class JobBase(BaseModel):
+
+class JobCreate(BaseModel):
+
     title: str
     company: str
     location: str
     description: str
-    required_skills: Optional[str] = None
-    experience_level: str
-class JobCreate(JobBase):
-    pass
-class JobResponse(JobBase):
+
+    required_skills: str
+    experience_level: str = "Junior"
+
+
+class JobResponse(BaseModel):
     id: int
-    class Config:
-        from_attributes = True
+    title: str
+    company: str
+    location: str
+    description: str
+    required_skills: str
+    experience_level: str
+
+    model_config = {
+        "from_attributes": True
+    }
+
+class JobUpdate(BaseModel):
+    title: str
+    company: str
+    location: str
+    description: str
+    required_skills: str
+    experience_level: str    
+

@@ -1,16 +1,20 @@
 from pydantic import BaseModel
-from typing import Optional
-class JobMatchBase(BaseModel):
-    match_score: Optional[int] = None
-    missing_skills: Optional[str] = None
-    strengths: Optional[str] = None
-    recommendations: Optional[str] = None
-class JobMatchCreate(JobMatchBase):
+
+class JobMatchCreate(BaseModel):
     resume_id: int
     job_id: int
-class JobMatchResponse(JobMatchBase):
+
+
+class JobMatchResponse(BaseModel):
     id: int
     resume_id: int
     job_id: int
-    class Config:
-        from_attributes = True
+    match_score: int
+    missing_skills: str
+    strengths: str
+    recommendations: str
+
+    model_config = {
+        "from_attributes": True
+    }
+
