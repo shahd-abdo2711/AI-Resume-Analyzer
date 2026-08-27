@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Profile &amp; Settings — AI Resume Analyzer</title>
+<meta name="description" content="Manage your profile details, uploaded resumes, appearance and account settings." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/theme.js"></script>
+</head>
+<body data-page="profile" data-title="Profile">
+<main class="app-main">
+  <div class="page">
+
+    <section class="page-head animate-in">
+      <div>
+        <nav class="breadcrumb"><a href="dashboard.html">Dashboard</a><i class="fa-solid fa-chevron-right"></i><span>Profile</span></nav>
+        <h2>Profile &amp; settings</h2>
+        <p>Manage your details, resumes and preferences.</p>
+      </div>
+    </section>
+
+    
+    <section class="card animate-in" style="margin-bottom:20px">
+      <div class="profile-head">
+        <div class="avatar-lg" id="profileInitials">--</div>
+
+<div style="flex:1;min-width:0">
+
+  <h3 style="font-size:20px" id="profileName">
+    Loading...
+  </h3>
+
+  <p id="profileSubtitle">Candidate Profile</p>
+
+  <div class="chips" style="margin-top:10px">
+    <span class="badge badge-success">Active Member</span>
+    <span class="badge" id="profileBadgeScore">Score --</span>
+  </div>
+
+</div>
+        <button class="btn btn-outline btn-sm"><i class="fa-solid fa-camera"></i> Change photo</button>
+      </div>
+    </section>
+
+    <div class="grid grid-2" style="margin-bottom:20px">
+     
+      <section class="card animate-in">
+        <div class="card-head"><span class="card-title">Profile information</span></div>
+        <form id="profileForm">
+          <div class="field"><label for="pname">Full name</label><input class="input" id="pname" placeholder="Full Name" /></div>
+          <div class="field"><label for="pemail">Email</label><input class="input" id="pemail" type="email" placeholder="email@example.com" /></div>
+          <div class="field"><label for="ptitle">Job title</label><input class="input" id="ptitle" placeholder="Job Title / Role" /></div>
+          <div class="field"><label for="ploc">Location</label><input class="input" id="ploc" placeholder="City, Country" /></div>
+          <div class="field"><label for="pbio">Short bio</label><textarea class="input" id="pbio" rows="3" placeholder="Brief professional bio..."></textarea></div>
+          <button class="btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save changes</button>
+        </form>
+      </section>
+ 
+      <section class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Uploaded resumes</span><a class="link" style="font-size:13px" href="upload.html">Upload new</a></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>File</th><th>Date</th><th>Score</th><th></th></tr></thead>
+            <tbody id="userResumesBody">
+              <tr><td colspan="4" class="stat-label">Loading uploaded resumes...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-head" style="margin:22px 0 12px"><span class="card-title">Score history</span></div>
+        <div class="chart-ph" id="profileScoreHistory" style="height:130px"></div>
+        <div class="chart-legend"><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Aug</span></div>
+      </section>
+    </div>
+
+     
+    <section class="card animate-in" id="settings">
+      <div class="card-head"><span class="card-title">Settings</span><span class="badge badge-muted">Saved automatically</span></div>
+
+      <div class="setting-row">
+        <div><strong style="font-size:14px">Dark mode</strong><p style="font-size:13px">Remembered on this device.</p></div>
+        <label class="switch"><input type="checkbox" data-theme-switch aria-label="Toggle dark mode" /><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong style="font-size:14px">Email job alerts</strong><p style="font-size:13px">Daily digest of new 85%+ matches.</p></div>
+        <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong style="font-size:14px">AI improvement reminders</strong><p style="font-size:13px">Weekly nudge on your roadmap progress.</p></div>
+        <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong style="font-size:14px">Make profile discoverable</strong><p style="font-size:13px">Let verified recruiters find your profile.</p></div>
+        <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+      </div>
+
+      <div class="row" style="margin-top:22px">
+        <a class="btn btn-outline btn-sm" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+        <button class="btn btn-sm btn-danger" id="deleteAccount"><i class="fa-solid fa-trash"></i> Delete account</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+<script src="../js/api.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/profile.js"></script>
+</body>
+</html>

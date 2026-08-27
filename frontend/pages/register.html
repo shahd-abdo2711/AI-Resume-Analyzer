@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Create account — AI Resume Analyzer</title>
+
+  <meta
+    name="description"
+    content="Create a free AI Resume Analyzer account and get your first AI resume score in seconds."
+  />
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <!-- Theme -->
+  <script src="../js/theme.js"></script>
+</head>
+
+<body>
+
+  <main class="auth-wrap">
+
+    <!-- =========================
+         LEFT SIDE
+    ========================== -->
+    <section class="auth-side">
+
+      <a
+        class="brand"
+        style="padding:0;color:#fff"
+        href="index.html"
+      >
+        <span
+          class="brand-logo"
+          style="background:rgba(255,255,255,.2)"
+        >
+          <i class="fa-solid fa-brain"></i>
+        </span>
+
+        <span>ResumeAI</span>
+      </a>
+
+      <div>
+
+        <h2>Start with a free AI analysis.</h2>
+
+        <p style="margin:14px 0 26px;opacity:.9">
+          Join 128,000+ people who stopped guessing what recruiters want.
+        </p>
+
+        <ul>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Free forever plan
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            No credit card required
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Delete your data anytime
+          </li>
+
+        </ul>
+
+      </div>
+
+      <p style="opacity:.75;font-size:13px">
+        © 2026 ResumeAI
+      </p>
+
+    </section>
+
+
+    <!-- =========================
+         RIGHT SIDE
+    ========================== -->
+    <section class="auth-main">
+
+      <div class="auth-card card animate-in">
+
+        <!-- Header -->
+        <div
+          class="row"
+          style="justify-content:space-between;margin-bottom:20px"
+        >
+
+          <div>
+
+            <h2 style="font-size:24px">
+              Create account
+            </h2>
+
+            <p style="font-size:14px">
+              It takes less than a minute.
+            </p>
+
+          </div>
+
+          <button
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+          >
+            <i
+              data-theme-icon
+              class="fa-solid fa-moon"
+            ></i>
+          </button>
+
+        </div>
+
+
+        <!-- =========================
+             REGISTER FORM
+        ========================== -->
+
+        <form id="registerForm">
+
+          <!-- Full Name -->
+          <div class="field">
+
+            <label for="name">
+              Full name
+            </label>
+
+            <div class="input-icon">
+
+              <i class="fa-solid fa-user"></i>
+
+              <input
+                class="input"
+                id="name"
+                type="text"
+                placeholder="Sarah Mitchell"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- Email -->
+          <div class="field">
+
+            <label for="remail">
+              Email address
+            </label>
+
+            <div class="input-icon">
+
+              <i class="fa-solid fa-envelope"></i>
+
+              <input
+                class="input"
+                id="remail"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- Password -->
+          <div class="field">
+
+            <label for="rpass">
+              Password
+            </label>
+
+            <div class="input-icon">
+
+              <i class="fa-solid fa-lock"></i>
+
+              <input
+                class="input"
+                id="rpass"
+                type="password"
+                placeholder="At least 8 characters"
+                minlength="8"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- Confirm Password -->
+          <div class="field">
+
+            <label for="rpass2">
+              Confirm password
+            </label>
+
+            <div class="input-icon">
+
+              <i class="fa-solid fa-lock"></i>
+
+              <input
+                class="input"
+                id="rpass2"
+                type="password"
+                placeholder="Repeat password"
+                minlength="8"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- Terms -->
+          <label
+            class="check"
+            style="margin-bottom:20px"
+          >
+
+            <input
+              type="checkbox"
+              id="terms"
+              required
+            />
+
+            I agree to the Terms and Privacy Policy
+
+          </label>
+          <div
+    id="registerError"
+    style="
+        display:none;
+        color:#dc2626;
+        font-size:13px;
+        margin-bottom:15px;
+    "
+></div>
+
+
+          <!-- Submit -->
+          <button
+            class="btn btn-block"
+            type="submit"
+            id="registerBtn"
+          >
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Create account
+
+          </button>
+
+        </form>
+
+
+        <!-- Login -->
+        <p class="form-note">
+
+          Already have an account?
+
+          <a href="login.html">
+            Log in
+          </a>
+
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- Shared App -->
+  <script src="../js/app.js"></script>
+
+  <!-- Authentication -->
+  <script src="../js/app.js"></script>
+  <script src="../js/register.js"></script>
+
+</body>
+
+</html>

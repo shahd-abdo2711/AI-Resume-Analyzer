@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Upload Resume — AI Resume Analyzer</title>
+<meta name="description" content="Drag and drop your PDF or DOCX resume and start a full AI analysis in seconds." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/theme.js"></script>
+</head>
+<body data-page="upload" data-title="Upload Resume">
+<main class="app-main">
+  <div class="page">
+
+    <section class="page-head animate-in">
+      <div>
+        <nav class="breadcrumb"><a href="dashboard.html">Dashboard</a><i class="fa-solid fa-chevron-right"></i><span>Upload Resume</span></nav>
+        <h2>Upload your resume</h2>
+        <p>PDF or DOCX, maximum 10MB. Your file is encrypted and never used for training.</p>
+      </div>
+    </section>
+
+    <div class="grid grid-2">
+      <!-- Dropzone -->
+      <section class="stack">
+        <div class="dropzone animate-in" id="dropzone" role="button" tabindex="0" aria-label="Upload resume file">
+          <i class="fa-solid fa-cloud-arrow-up big"></i>
+          <h3>Drag &amp; drop your resume here</h3>
+          <p style="margin:8px 0 18px">or choose a file from your computer</p>
+          <span class="btn btn-ghost btn-sm"><i class="fa-solid fa-folder-open"></i> Browse files</span>
+          <div class="chips" style="justify-content:center;margin-top:18px">
+            <span class="badge badge-muted"><i class="fa-solid fa-file-pdf"></i> PDF</span>
+            <span class="badge badge-muted"><i class="fa-solid fa-file-word"></i> DOCX</span>
+            <span class="badge badge-muted"><i class="fa-solid fa-weight-hanging"></i> ≤ 10MB</span>
+          </div>
+          <input type="file" id="fileInput" accept=".pdf,.docx" hidden />
+        </div>
+
+        <div id="filePreview" hidden></div>
+
+        <button class="btn btn-block" id="analyzeBtn" disabled><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze with AI</button>
+      </section>
+
+      <!-- Side info -->
+      <section class="stack">
+        <article class="card animate-in d1">
+          <div class="card-head"><span class="card-title">What happens next</span></div>
+          <div class="timeline">
+            <div class="timeline-item"><strong style="font-size:14px">Parsing</strong><p style="font-size:13px">We extract sections, dates, skills and contact info.</p></div>
+            <div class="timeline-item"><strong style="font-size:14px">Retrieval (RAG)</strong><p style="font-size:13px">Your profile is compared against live job descriptions.</p></div>
+            <div class="timeline-item"><strong style="font-size:14px">Scoring</strong><p style="font-size:13px">Rubric-based grading for structure, impact and keywords.</p></div>
+            <div class="timeline-item"><strong style="font-size:14px">Advice</strong><p style="font-size:13px">Personalized suggestions and a learning roadmap.</p></div>
+          </div>
+        </article>
+
+        <article class="card animate-in d2">
+          <div class="card-head"><span class="card-title">Tips for a better score</span></div>
+          <ul class="stack" style="gap:10px">
+            <li class="row" style="align-items:flex-start"><i class="fa-solid fa-circle-check" style="color:var(--success);margin-top:4px"></i><span style="font-size:14px;flex:1">Use a single-column layout — multi-column PDFs confuse ATS parsers.</span></li>
+            <li class="row" style="align-items:flex-start"><i class="fa-solid fa-circle-check" style="color:var(--success);margin-top:4px"></i><span style="font-size:14px;flex:1">Start bullets with action verbs and include numbers.</span></li>
+            <li class="row" style="align-items:flex-start"><i class="fa-solid fa-circle-check" style="color:var(--success);margin-top:4px"></i><span style="font-size:14px;flex:1">Name your file clearly: Firstname_Lastname_Role.pdf</span></li>
+          </ul>
+        </article>
+
+        <article class="card animate-in d3">
+          <div class="card-head"><span class="card-title">Loading preview</span><span class="badge badge-muted">skeleton</span></div>
+          <div class="stack" style="gap:10px">
+            <div class="skeleton" style="width:60%"></div>
+            <div class="skeleton" style="width:95%"></div>
+            <div class="skeleton" style="width:80%"></div>
+            <div class="skeleton" style="height:70px"></div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+  </div>
+</main>
+<script src="../js/api.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/upload.js"></script>
+</body>
+</html>

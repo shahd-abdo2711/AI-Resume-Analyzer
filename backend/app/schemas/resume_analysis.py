@@ -1,3 +1,4 @@
+from typing import Optional
 from pydantic import BaseModel
 
 class ResumeAnalysisResponse(BaseModel):
@@ -5,6 +6,7 @@ class ResumeAnalysisResponse(BaseModel):
     skills: str
     education: str
     experience: str
+    projects: Optional[str] = "[]"
 
     model_config = {
         "from_attributes": True

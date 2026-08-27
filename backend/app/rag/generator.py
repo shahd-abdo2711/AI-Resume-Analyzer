@@ -66,7 +66,7 @@ def build_context_and_generate(query: str, relevant_chunks: list) -> dict:
         }
 
     except Exception as e:
-        print(f"\n🚨 HuggingFace Error Details: {str(e)}\n")
+        print(f"\n[ERROR] HuggingFace Error Details: {str(e)}\n")
         return {
             "answer": "Error generating answer.",
             "context": context,

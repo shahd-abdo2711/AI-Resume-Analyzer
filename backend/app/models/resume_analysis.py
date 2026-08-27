@@ -18,6 +18,8 @@ class ResumeAnalysis(Base):
 
     experience = Column(Text)
 
+    projects = Column(Text, nullable=True)
+
     resume = relationship(
         "Resume",
         back_populates="analysis"

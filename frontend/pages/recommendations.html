@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Job Recommendations — AI Resume Analyzer</title>
+<meta name="description" content="AI-recommended job opportunities matched against your resume skills and experience." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/theme.js"></script>
+</head>
+<body data-page="recommendations" data-title="Job Recommendations">
+<main class="app-main">
+  <div class="page">
+
+    <section class="page-head animate-in">
+      <div>
+        <nav class="breadcrumb"><a href="dashboard.html">Dashboard</a><i class="fa-solid fa-chevron-right"></i><span>Recommendations</span></nav>
+        <h2>AI Job recommendations</h2>
+        <p id="recoPageSubtitle">Positions matched against your parsed resume skills, ATS score, and career background.</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-outline btn-sm" href="jobs.html"><i class="fa-solid fa-magnifying-glass"></i> Search all jobs</a>
+        <a class="btn btn-sm" href="improvement.html"><i class="fa-solid fa-route"></i> Career roadmap</a>
+      </div>
+    </section>
+
+    <!-- Recommendation Stats -->
+    <section class="grid grid-3" style="margin-bottom:20px">
+      <article class="card animate-in">
+        <div class="card-head"><span class="card-title">Top Match Compatibility</span><span class="badge badge-success">High Fit</span></div>
+        <div class="ring" id="recoTopMatchRing" style="--val:0"><div class="ring-inner"><div><strong id="topMatchPercent">--%</strong><div class="stat-label" id="topMatchRole">Target Role</div></div></div></div>
+        <p style="font-size:13px;margin-top:14px;text-align:center">Matches your tech stack, skills, and target job title.</p>
+      </article>
+
+      <article class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Matching Breakdown</span></div>
+        <div class="stack" style="gap:12px">
+          <div>
+            <div class="row" style="justify-content:space-between"><span style="font-size:13px">Technical Skills Match</span><strong style="font-size:13px" id="recoTechMatchPercent">--%</strong></div>
+            <div class="progress success" style="margin-top:6px"><span id="recoTechMatchMeter" data-progress="0"></span></div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between"><span style="font-size:13px">ATS & Structure Readability</span><strong style="font-size:13px" id="recoExpMatchPercent">--%</strong></div>
+            <div class="progress success" style="margin-top:6px"><span id="recoExpMatchMeter" data-progress="0"></span></div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between"><span style="font-size:13px">Keyword & Impact Alignment</span><strong style="font-size:13px" id="recoDomainMatchPercent">--%</strong></div>
+            <div class="progress success" style="margin-top:6px"><span id="recoDomainMatchMeter" data-progress="0"></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card animate-in d2">
+        <div class="card-head"><span class="card-title">AI Matching Insights</span><span class="badge"><i class="fa-solid fa-brain"></i> Agent</span></div>
+        <p style="font-size:13px;line-height:1.5;color:var(--text)" id="aiMatchInsightsText">
+          Analyzing latest uploaded resume for job recommendations...
+        </p>
+        <div class="chips" style="margin-top:14px">
+          <span class="badge badge-primary"><i class="fa-solid fa-check"></i> High Match Roles</span>
+          <span class="badge badge-success"><i class="fa-solid fa-sparkles"></i> AI Verified</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Recommended Jobs Grid -->
+    <section class="card animate-in" style="margin-bottom:20px">
+      <div class="card-head">
+        <span class="card-title"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--primary);margin-right:8px"></i>Recommended Jobs for You</span>
+        <span class="badge badge-muted">Matches based on latest resume</span>
+      </div>
+      <div class="grid grid-2" id="recoGrid" style="margin-top:16px"></div>
+    </section>
+
+  </div>
+</main>
+<script src="../js/api.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/jobs.js"></script>
+</body>
+</html>

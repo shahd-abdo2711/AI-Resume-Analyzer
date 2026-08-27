@@ -10,7 +10,17 @@ from app.models.resume_analysis import ResumeAnalysis
 from app.routers.job_match_router import router as job_match_router
 from fastapi.middleware.cors import CORSMiddleware
 
+from sqlalchemy import text
+
 Base.metadata.create_all(bind=engine)
+
+# Automatic migration check for SQLite tables
+try:
+    with engine.connect() as conn:
+        conn.execute(text("ALTER TABLE resume_analysis ADD COLUMN projects TEXT;"))
+        conn.commit()
+except Exception:
+    pass
 
 app = FastAPI(
     title="AI Resume Analyzer",

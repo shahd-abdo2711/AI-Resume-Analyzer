@@ -4,7 +4,7 @@ if __name__ == "__main__":
     
     my_query = "What are the essential skills, tools, and roadmap to become a Machine Learning Engineer?"
     
-    print("⏳ Running RAG Pipeline... Please wait...")
+    print("[+] Running RAG Pipeline... Please wait...")
     
     result = run_rag(my_query)
     
@@ -15,7 +15,7 @@ if __name__ == "__main__":
     print(result.get("answer"))
     
     print("\n" + "="*50)
-    print("📚 (Retrieved Context):")
+    print(" (Retrieved Context):")
     print("="*50)
     print(result.get("context"))
 

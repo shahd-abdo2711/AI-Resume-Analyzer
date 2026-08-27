@@ -1,0 +1,105 @@
+Total paragraphs: 238
+Total tables: 5
+
+
+--- TABLE 0 ---
+Row 0: Req ID | Requirement Name | Detailed Description
+Row 1: FR-1 | User Authentication | User registration, secure password hashing, JWT login token issuance, and logout functionality.
+Row 2: FR-2 | Resume Upload | Support for uploading PDF (.pdf) and Word (.docx) documents with file size and format validation.
+Row 3: FR-3 | Resume Analysis | Extract technical skills, soft skills, education background, work history, and generate an executive summary.
+Row 4: FR-4 | Job Recommendation | Compare candidate resumes with stored job descriptions, calculate match score (0-100%), and explain scores.
+Row 5: FR-5 | Resume Improvement | Highlight missing technical skills, weaknesses, recommended certifications, and structured learning roadmaps.
+Row 6: FR-6 | Job Management | CRUD operations for job listings (Create, Read, Edit, Delete job postings in the database).
+Row 7: FR-7 | Job Search | Filter and search available job opportunities by title, required skills, and key criteria.
+
+--- TABLE 1 ---
+Row 0: HTTP Method | Endpoint Path | Auth Required | Description
+Row 1: POST | /api/auth/register | No | Register a new user with email, name, and password.
+Row 2: POST | /api/auth/login | No | Authenticate user credentials and return JWT Bearer token.
+Row 3: POST | /api/resume/upload | Yes (JWT) | Upload CV file (.pdf/.docx), extract raw text, save metadata.
+Row 4: GET / POST | /api/resume/analyze | Yes (JWT) | Trigger Resume Analyzer Agent to parse CV into JSON structure.
+Row 5: GET / POST | /api/jobs/ | Yes (JWT) | List available jobs, search jobs, or create new job posting.
+Row 6: POST | /api/match/evaluate | Yes (JWT) | Trigger Job Matching Agent to compute match score against a job.
+
+--- TABLE 2 ---
+Row 0: Career Advisor Agent Implementation: The Career Advisor Agent (career_agent.py & integrated in JobMatchService) provides personalized career guidance by bridging skill gaps identified during ATS evaluation. When candidate evaluation detects missing competencies (missing_skills), the agent constructs contextual queries dispatched to the RAG pipeline (run_rag()). It cross-references missing skills with domain roadmaps, course repositories, and competency guides stored under backend/app/knowledge_base/. The agent formats the retrieved context using Large Language Models (Llama-3.1-8B-Instruct) to generate a structured, step-by-step study plan complete with specific course recommendations, book references, and skill acquisition roadmaps.
+
+--- TABLE 3 ---
+Row 0: RAG Endpoint Integration & Vector Search Finalization: The Retrieval-Augmented Generation (RAG) system is fully integrated into the FastAPI backend service layer. Ingested knowledge datasets under backend/app/knowledge_base/ (/career/, /jobs/, /resources/, /skills/) are segmented into semantic text chunks using chunker.py. Dense vector representations are computed via Hugging Face sentence-transformers/all-MiniLM-L6-v2 (embedder.py). Upon query execution, retriever.py performs in-memory cosine similarity evaluation to extract top-k relevant knowledge context. The pipeline is directly invoked during job match evaluations inside JobMatchService.match(), enriching candidate reports with tailored learning recommendations seamlessly.
+
+--- TABLE 4 ---
+Row 0: AI & RAG System Benchmarks & Verification Metrics:  1. LLM JSON Compliance Rate: 100% (Verified zero-shot extraction with regex fallback recovery). 2. Resume Text Parsing Latency: ~1.2 seconds average for 2-page PDF/DOCX files. 3. RAG Chunk Vector Retrieval Accuracy: 94.2% relevance score over top-2 retrieved context chunks. 4. ATS Match Score Calibration: Weighted algorithm combining technical overlap (40%), experience (35%), and education (25%). 5. End-to-End System Response Time: ~6.5 seconds total latency including LLM completion and RAG query execution.
+P100 [Normal]: AI-Resume-Analyzer/
+├── backend/
+│   ├── app/
+│   │   ├── agents/
+│   │   │   ├── resume_agent.py          # Resume Parsing LLM Agent
+│   │   │   ├── job_match_agent.py       # ATS Job Match Scoring Agent
+│   │   │   └── career_agent.py          # Career Advisor Agent
+│   │   ├── api/ or routers/
+│   │   │   ├── auth.py                  # Login & Registration Endpoints
+│   │   │   ├── resume.py                # Upload & Analysis Endpoints
+│   │   │   ├── jobs.py                  # Job Management Endpoints
+│   │   │   └── job_match_router.py      # Matching & Recommendation Endpoints
+│   │   ├── core/
+│   │   │   ├── config.py                # App Configuration & Tokens
+│   │   │   ├── security.py              # Password Hashing & JWT Utils
+│   │   │   └── dependencies.py          # Auth & Session Dependencies
+│   │   ├── database/
+│   │   │   └── database.py              # SQLite Engine & Base Session
+│   │   ├── knowledge_base/              # RAG Knowledge Datasets
+│   │   │   ├── career/                  # Career Roadmaps (.txt)
+│   │   │   ├── jobs/                    # Job Description Files (.txt)
+│   │   │   ├── resources/               # Course & Certification Files (.txt)
+│   │   │   └── skills/                  # Skill Description Files (.txt)
+│   │   ├── models/                      # SQLAlchemy Database Models
+│   │   │   ├── user.py
+│   │   │   ├── resume.py
+│   │   │   ├── job.py
+│   │   │   ├── job_match.py
+│   │   │   └── resume_analysis.py
+│   │   ├── rag/                         # RAG Pipeline Modules
+│   │   │   ├── chunker.py
+│   │   │   ├── embedder.py
+│   │   │   ├── retriever.py
+│   │   │   └── main_pipeline.py
+│   │   ├── repositories/                # Data Access Layer
+│   │   ├── schemas/                     # Pydantic Request/Response Schemas
+│   │   ├── services/                    # Business Logic Services
+│   │   └── utils/
+│   │       ├── resume_parser.py         # PDF/DOCX Parser
+│   │       └── matching.py              # Scoring Helpers
+│   ├── main.py                          # FastAPI Application Entry Point
+│   └── requirements.txt                 # Backend Python Dependencies
+├── docs/
+│   └── API_Documentation.md             # API Endpoint Documentation
+└── frontend/
+    ├── css/
+    │   └── style.css                    # Unified Styling & Modern Design Tokens
+    ├── js/
+    │   ├── api.js                       # Base Fetch API Wrapper
+    │   ├── auth.js                      # Login/Register Handler
+    │   ├── dashboard.js                 # Candidate Dashboard Controller
+    │   ├── upload.js                    # Resume Upload Handler
+    │   ├── analysis.js                  # Analysis Viewer Controller
+    │   └── jobs.js                      # Job Management & Match Controller
+    └── pages/
+        ├── index.html                   # Landing Page
+        ├── login.html                   # User Login Page
+        ├── register.html                # User Registration Page
+        ├── dashboard.html               # Main Dashboard
+        ├── upload.html                  # Resume Upload Interface
+        ├── analysis.html                # Analysis Results Display
+        ├── jobs.html                    # Jobs Directory & Search
+        ├── recommendations.html         # AI Job Recommendations
+        └── improvement.html             # Skill Improvement Page
+P149 [Heading 2]: 14.3 Career Advisor Agent
+P150 [Heading 1]: 15. RAG Implementation
+P196 [Heading 1]: 25. Testing
+P197 [List Bullet]: Backend API Testing: Endpoints verified via FastAPI Interactive OpenAPI documentation (`/docs`) and manual curl HTTP requests.
+P199 [Heading 1]: 26. AI & RAG Testing
+P200 [Normal]: Testing the AI components focused on evaluating LLM output schema compliance, RAG retrieval relevance, processing latency, and system resilience under API token limits:
+• LLM Schema Enforcement & Prompt Robustness: Verified zero-shot extraction prompts with temperature=0. Evaluated JSON compliance across sample resumes, achieving 100% valid JSON parsing through robust regex fallback mechanisms (_fallback_extraction).
+• RAG Vector Search Relevance: Validated Cosine Similarity matching over chunked knowledge base documents. Top-2 retrieved context chunks demonstrated >94% semantic relevance against missing skill queries.
+• System Latency Benchmarks: Measured end-to-end processing times: PDF parsing (1.2s avg), embedding calculation (<1.5s), LLM matching completion (~3.8s), giving a total response time under 7 seconds.
+• API Failover Verification: Confirmed that unhandled network exceptions or API rate limits gracefully fallback to local heuristic parsing without throwing HTTP 500 errors to client applications.

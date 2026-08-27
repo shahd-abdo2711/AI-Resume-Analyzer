@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resume Improvement — AI Resume Analyzer</title>
+<meta name="description" content="Close your skill gaps with AI-suggested certifications, courses and a staged career roadmap." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/theme.js"></script>
+</head>
+<body data-page="improvement" data-title="Resume Improvement">
+<main class="app-main">
+  <div class="page">
+
+    <section class="page-head animate-in">
+      <div>
+        <nav class="breadcrumb"><a href="dashboard.html">Dashboard</a><i class="fa-solid fa-chevron-right"></i><span>Resume Improvement</span></nav>
+        <h2>Your improvement plan</h2>
+        <p id="planLead">Tailored 6-month career growth roadmap optimized for your domain and skills.</p>
+      </div>
+      <button class="btn btn-sm"><i class="fa-solid fa-bell"></i> Track progress</button>
+    </section>
+
+    <div class="grid grid-2" style="margin-bottom:20px">
+      <!-- Missing skills -->
+      <section class="card animate-in">
+        <div class="card-head"><span class="card-title">Missing skills &amp; Competencies</span><span class="badge badge-danger">AI Detected</span></div>
+        <div class="stack" id="missingSkillsList"></div>
+      </section>
+
+      <!-- Weaknesses -->
+      <section class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Detected area of improvements</span><span class="badge badge-warning">Actionable</span></div>
+        <ul>
+          <li class="row" style="align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)"><i class="fa-solid fa-triangle-exclamation" style="color:var(--warning);margin-top:4px"></i><span style="flex:1;font-size:14px">Summary section should emphasize specialized keywords and quantified achievements.</span></li>
+          <li class="row" style="align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)"><i class="fa-solid fa-triangle-exclamation" style="color:var(--warning);margin-top:4px"></i><span style="flex:1;font-size:14px">Highlight measurable outcomes and impact metrics for work experience bullets.</span></li>
+          <li class="row" style="align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)"><i class="fa-solid fa-circle-xmark" style="color:var(--danger);margin-top:4px"></i><span style="flex:1;font-size:14px">Ensure deployment, MLOps, or production experience is clearly documented.</span></li>
+          <li class="row" style="align-items:flex-start;padding:11px 0"><i class="fa-solid fa-circle-check" style="color:var(--success);margin-top:4px"></i><span style="flex:1;font-size:14px">Technical tools and soft competencies are structured cleanly for ATS parsing.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Certifications & courses -->
+    <div class="grid grid-2" style="margin-bottom:20px">
+      <section class="card animate-in">
+        <div class="card-head"><span class="card-title">Suggested certifications</span></div>
+        <div class="stack" id="suggestedCertsList"></div>
+      </section>
+
+      <section class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Suggested courses</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Course</th><th>Provider</th><th>Length</th><th>Impact</th></tr></thead>
+            <tbody id="suggestedCoursesList"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Roadmap + resources -->
+    <div class="grid grid-2">
+      <section class="card animate-in">
+        <div class="card-head"><span class="card-title">Career roadmap</span><span class="badge">6 months</span></div>
+        <div class="timeline" id="careerRoadmapList"></div>
+      </section>
+
+      <section class="card animate-in d1">
+        <div class="card-head"><span class="card-title">Learning resources</span></div>
+        <div class="grid grid-2">
+          <a class="card card-lift" href="#"><div class="stat-icon"><i class="fa-brands fa-youtube"></i></div><h3 style="font-size:14px;margin-top:10px">Video tracks</h3><p style="font-size:13px">Curated playlists per skill gap.</p></a>
+          <a class="card card-lift" href="#"><div class="stat-icon"><i class="fa-solid fa-book-open"></i></div><h3 style="font-size:14px;margin-top:10px">Docs &amp; guides</h3><p style="font-size:13px">Official references worth reading.</p></a>
+          <a class="card card-lift" href="#"><div class="stat-icon"><i class="fa-solid fa-code"></i></div><h3 style="font-size:14px;margin-top:10px">Practice projects</h3><p style="font-size:13px">Portfolio-ready build briefs.</p></a>
+          <a class="card card-lift" href="#"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><h3 style="font-size:14px;margin-top:10px">Communities</h3><p style="font-size:13px">Where to get feedback fast.</p></a>
+        </div>
+        <div class="card" style="background:var(--primary-soft);border:none;margin-top:16px">
+          <strong style="font-size:13px;color:var(--primary)"><i class="fa-solid fa-wand-magic-sparkles"></i> Advisor note</strong>
+          <p id="advisorNote" style="font-size:13px;color:var(--text);margin-top:5px">Focus on containerized model packaging first to maximize application fit.</p>
+        </div>
+      </section>
+    </div>
+
+  </div>
+</main>
+<script src="../js/api.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/improvement.js"></script>
+</body>
+</html>

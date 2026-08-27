@@ -1,0 +1,256 @@
+[Normal] P1: AI-Resume-Analyzer
+[Normal] P2: Team Names:
+[Normal] P3: 1)Doha Hesham
+[Normal] P4: 2)Alaa Mohammed
+[Normal] P5: 3)Shahd Huessin
+[Normal] P6: 4)Jomana Sameh
+[Normal] P7: 5)Arwa Hamdy
+[Normal] P9: Eng) Mostafa Mohammed
+[Heading 1] P10: 1. Introduction
+[Normal] P11: The AI Resume Analyzer is an intelligent, web-based platform designed to empower job seekers by leveraging Artificial Intelligence and Retrieval-Augmented Generation (RAG). Modern hiring processes rely heavily on Automated Tracking Systems (ATS) to filter resumes before human recruiters ever inspect them. This project bridges the gap for candidates by providing automated resume parsing, ATS match scoring against target job descriptions, personalized skill gap analysis, and tailored career development recommendations.
+[Normal] P12: By integrating modern web development practices with state-of-the-art Large Language Models (LLMs) and vector search, the system acts as a personal career counselor and resume optimizer, ensuring candidates present their qualifications effectively for competitive job markets.
+[Heading 1] P13: 2. Problem Statement
+[Normal] P14: Job seekers face significant challenges when navigating today's competitive employment market:
+[List Bullet] P15:  Unclear ATS Rejection Reasons: Candidates often submit hundreds of applications without receiving feedback on why their resumes were rejected.
+[List Bullet] P16:  Skill Mismatch & Awareness Gap: Job descriptions demand specific technical and soft skills, but applicants frequently struggle to identify missing competencies in their profiles.
+[List Bullet] P17: Lack of Personalized Guidance: Generic career advice online does not cater to individual candidate backgrounds, education, and specific target roles.
+[List Bullet] P18: Manual Evaluation Overhead: Human HR teams receive thousands of unstructured CVs in various formats (PDF, DOCX), making manual evaluation slow and error-prone.
+[Heading 1] P29: 3. Project Objectives
+[Normal] P30: The primary objectives of the AI Resume Analyzer project are:
+[List Bullet] P31: 1. Automated Resume Parsing: Extract structured information (technical/soft skills,   education, work experience, summary) from PDF and DOCX files automatically.
+[List Bullet] P33: 2. Intelligent ATS Job Matching: Compare candidate resumes against job descriptions, calculating an objective match score (0-100%) with qualitative feedback.
+[List Bullet] P35: 3. Skill Gap Identification & Career Guidance: Identify missing skills, strengths, weaknesses, and provide actionable improvement roadmaps.
+[List Bullet] P37: 4. RAG-Driven Learning Recommendations: Retrieve relevant career roadmaps, skill guides, and course resources from a domain-specific Knowledge Base.
+[List Bullet] P39: 5. Lightweight & Modular Architecture: Build a responsive, compliant solution adhering to strict tech constraints (FastAPI backend, SQLite database, Vanilla HTML/CSS/JS frontend).
+[Heading 1] P40: 4. Project Scope
+[Normal] P41: The scope of the project encompasses both functional capabilities and operational boundaries:
+[Heading 2] P42: In-Scope Capabilities:
+[Normal] P43: • Secure User Authentication (Registration, Login, JWT Token management).
+[Normal] P44: • Multi-format CV upload (.pdf and .docx) with automatic text extraction.
+[Normal] P45: • AI-powered resume content structured analysis via LLMs.
+[Normal] P46: • Job management repository allowing creation, viewing, and matching of target job descriptions.
+[Normal] P47: • Retrieval-Augmented Generation pipeline backed by localized knowledge documents.
+[Heading 2] P48: Out-of-Scope (Boundaries):
+[Normal] P49: • Live web scraping of third-party job boards (LinkedIn, Indeed).
+[Normal] P50: • Direct video interview evaluation or voice recording analysis.
+[Normal] P51: • Paid third-party frontend frameworks (React, Angular, Vue are strictly excluded per project    constraints).
+[Heading 1] P52: 5. Functional Requirements
+[Normal] P53: The system fulfills seven core Functional Requirements (FR-1 through FR-7) as specified in the SRS:
+[Heading 1] P55: 6. Non-Functional Requirements
+[Normal] P56: Usability: Intuitive, responsive user interface built using clean Vanilla HTML5, CSS3, and JavaScript.
+[Normal] P57: Performance & Response Time: Resume parsing and LLM completion responses delivered within reasonable execution windows (under 5 seconds for parsing, under 10 seconds for LLM analysis).
+[Normal] P58: Robustness & Input Validation: Graceful error handling for corrupt file uploads, unsupported file formats, and API timeout fallback.
+[Normal] P59: Architecture & Standards: Strictly RESTful API design principles with modular tier separation (Routers, Services, Repositories, Models).
+[Normal] P60: Maintainability & Clean Code: Modular python code adhering to PEP8 standards with comprehensive documentation.
+[Heading 1] P61: 7. Technology Stack
+[Normal] P62: In strict compliance with project constraints, the technology stack consists exclusively of permitted tools:
+[Normal] P63: • Backend Framework: Python 3.10+, FastAPI (ASGI framework providing high-speed async processing and OpenAPI/Swagger documentation).
+[Normal] P64: • Database & ORM: SQLite3 relational database managed via SQLAlchemy ORM for object-relational mapping.
+[Normal] P65: • Authentication & Security: PyJWT (JSON Web Tokens) and Passlib with Bcrypt algorithm for secure password hashing.
+[Normal] P66: • Document Processing: pdfplumber (for PDF text extraction) and python-docx (for DOCX parsing).
+[Normal] P67: • AI & LLM Inference: Hugging Face Inference API / Google Gemini API (meta-llama/Llama-3.1-8B-Instruct / Gemini models).
+[Normal] P68: • Frontend Technologies: Vanilla HTML5, Custom Responsive CSS3 (Glassmorphism & modern layout system), ES6 Vanilla JavaScript (Fetch API, Async/Await).
+[Heading 1] P70: 8. System Architecture
+[Normal] P71: The system follows a clean Layered (N-Tier) Architecture designed for maintainability and separation of concerns:
+[List Bullet] P72: Presentation Tier (Frontend): Static HTML pages, modern CSS stylesheet (`style.css`), and modular JavaScript controllers (`auth.js`, `upload.js`, `analysis.js`, `jobs.js`, `dashboard.js`) communicating asynchronously via REST endpoints.
+[List Bullet] P74: API Gateway Tier (FastAPI Routers): Handles client requests, routes endpoints, enforces JWT authentication middleware, and performs payload validation via Pydantic schemas.
+[List Bullet] P76: Business Logic & Service Tier: Contains domain services (`resume_service.py`, `job_service.py`, `job_match_service.py`, `auth_service.py`) orchestrating core business flows.
+[List Bullet] P78: AI & RAG Agent Tier: Houses specialized AI agents (`ResumeAgent`, `JobMatchAgent`, `CareerAgent`) and vector retrieval components.
+[List Bullet] P80: 5. Data Access & Persistence Tier (Repositories & SQLite): Repositories executing SQLAlchemy queries against the SQLite database file.
+[Heading 1] P98: 9. Project Structure
+[Normal] P99: The codebase is organized into clean, modular directory hierarchies:
+[Normal] P100: AI-Resume-Analyzer/
+├── backend/
+│   ├── app/
+│   │   ├── agents/
+│   │   │   ├── resume_agent.py          # Resume Parsing LLM Agent
+│   │   │   ├── job_match_agent.py       # ATS Job Match Scoring Agent
+│   │   │   └── career_agent.py          # Career Advisor Agent
+│   │   ├── api/ or routers/
+│   │   │   ├── auth.py                  # Login & Registration Endpoints
+│   │   │   ├── resume.py                # Upload & Analysis Endpoints
+│   │   │   ├── jobs.py                  # Job Management Endpoints
+│   │   │   └── job_match_router.py      # Matching & Recommendation Endpoints
+│   │   ├── core/
+│   │   │   ├── config.py                # App Configuration & Tokens
+│   │   │   ├── security.py              # Password Hashing & JWT Utils
+│   │   │   └── dependencies.py          # Auth & Session Dependencies
+│   │   ├── database/
+│   │   │   └── database.py              # SQLite Engine & Base Session
+│   │   ├── knowledge_base/              # RAG Knowledge Datasets
+│   │   │   ├── career/                  # Career Roadmaps (.txt)
+│   │   │   ├── jobs/                    # Job Description Files (.txt)
+│   │   │   ├── resources/               # Course & Certification Files (.txt)
+│   │   │   └── skills/                  # Skill Description Files (.txt)
+│   │   ├── models/                      # SQLAlchemy Database Models
+│   │   │   ├── user.py
+│   │   │   ├── resume.py
+│   │   │   ├── job.py
+│   │   │   ├── job_match.py
+│   │   │   └── resume_analysis.py
+│   │   ├── rag/                         # RAG Pipeline Modules
+│   │   │   ├── chunker.py
+│   │   │   ├── embedder.py
+│   │   │   ├── retriever.py
+│   │   │   └── main_pipeline.py
+│   │   ├── repositories/                # Data Access Layer
+│   │   ├── schemas/                     # Pydantic Request/Response Schemas
+│   │   ├── services/                    # Business Logic Services
+│   │   └── utils/
+│   │       ├── resume_parser.py         # PDF/DOCX Parser
+│   │       └── matching.py              # Scoring Helpers
+│   ├── main.py                          # FastAPI Application Entry Point
+│   └── requirements.txt                 # Backend Python Dependencies
+├── docs/
+│   └── API_Documentation.md             # API Endpoint Documentation
+└── frontend/
+    ├── css/
+    │   └── style.css                    # Unified Styling & Modern Design Tokens
+    ├── js/
+    │   ├── api.js                       # Base Fetch API Wrapper
+    │   ├── auth.js                      # Login/Register Handler
+    │   ├── dashboard.js                 # Candidate Dashboard Controller
+    │   ├── upload.js                    # Resume Upload Handler
+    │   ├── analysis.js                  # Analysis Viewer Controller
+    │   └── jobs.js                      # Job Management & Match Controller
+    └── pages/
+        ├── index.html                   # Landing Page
+        ├── login.html                   # User Login Page
+        ├── register.html                # User Registration Page
+        ├── dashboard.html               # Main Dashboard
+        ├── upload.html                  # Resume Upload Interface
+        ├── analysis.html                # Analysis Results Display
+        ├── jobs.html                    # Jobs Directory & Search
+        ├── recommendations.html         # AI Job Recommendations
+        └── improvement.html             # Skill Improvement Page
+[Heading 1] P106: 10. Database Design
+[Normal] P107: The database is built on SQLite3 using SQLAlchemy ORM. The relational schema consists of five primary entities:
+[List Bullet] P108: User Model (`users` table): Stores registered user credentials, full name, email (unique), hashed password, and creation timestamps.
+[List Bullet] P110: Resume Model (`resumes` table): Stores uploaded CV metadata, file path, original filename, extracted raw text, user ownership foreign key (`user_id`), and upload date.
+[List Bullet] P112: Resume Analysis Model (`resume_analyses` table): Stores structured AI extraction results (parsed skills, education, experience, summary) linked to `resume_id` via foreign key.
+[List Bullet] P114: Job Model (`jobs` table): Stores job postings, job title, company name, location, job description, required skills, and experience level required.
+[List Bullet] P116: 5.   Job Match Model (`job_matches` table): Stores evaluation results between a specific resume (`resume_id`) and job (`job_id`), including calculated `match_score`, missing skills, strengths, and AI feedback.
+[Heading 1] P117: 11. ER Diagram
+[Heading 1] P126: 12. API Documentation
+[Normal] P127: The RESTful API provides endpoints for authentication, file uploads, resume evaluation, and job management:
+[Heading 1] P129: 13. Resume Processing Pipeline
+[List Bullet] P130: The resume ingestion pipeline processes candidate documents through a structured sequence:
+[List Bullet] P132: Ingestion & Validation: The candidate uploads a document through the frontend interface. The server validates extension (.pdf or .docx) and file size.
+[List Bullet] P134: Format-Specific Parsing: If PDF, `pdfplumber` iterates through pages extracting clean text strings. If DOCX, `python-docx` iterates through paragraph nodes.
+[List Bullet] P136: Text Cleaning & Normalization: Whitespace is normalized and special characters cleaned while preserving layout headers.
+[List Bullet] P138: LLM Prompt Construction: The raw text is wrapped into a strict JSON-enforcing system prompt.
+[List Bullet] P140: 5. Execution & Serialization: The LLM processes the text and returns structured fields (Skills, Experience, Education, Summary) which are saved into the SQLite database.
+[Heading 1] P141: 14. AI Agents
+[List Bullet] P142: The core intelligence of the application is decomposed into specialized AI Agents:
+[Heading 2] P143: 14.1 Resume Analyzer Agent
+[List Bullet] P144: The Resume Analyzer Agent (`resume_agent.py`) parses unstructured resume text into a normalized JSON schema. It uses zero-shot extraction prompts with strict formatting rules to categorize technical skills, soft skills, academic degrees, employment history, and generate a concise candidate summary.
+[Heading 2] P145: 14.2 Job Matching Agent
+[List Bullet] P146: The Job Matching Agent (`job_match_agent.py`) acts as an automated ATS evaluator. It accepts candidate CV text and a target job description, performing semantic comparison to produce a score from 0 to 100%, an explicit array of missing skills, candidate strengths, and tailored optimization feedback.
+[Heading 2] P149: 14.3 Career Advisor Agent
+[Heading 1] P150: 15. RAG Implementation
+[List Bullet] P151: Retrieval-Augmented Generation (RAG) ensures that AI outputs are grounded in authoritative domain knowledge rather than relying solely on LLM parametric memory.
+[List Bullet] P153: Text Chunking (`chunker.py`): Splits knowledge base documents into semantic paragraphs/chunks.
+[List Bullet] P154: Embedding Generation (`embedder.py`): Generates vector embeddings for knowledge chunks.
+[List Bullet] P155: Knowledge Retrieval (`retriever.py`): Matches user query context against stored embeddings to retrieve relevant career guides.
+[Heading 1] P157: 16. Knowledge Base
+[List Bullet] P158: The system's RAG knowledge base resides under `backend/app/knowledge_base/` and contains curated text repositories across four categories:
+[List Bullet] P160: Career Roadmaps (`/career/`): Detailed roadmaps for AI Engineer, Backend Developer, Data Scientist, DevOps, Cyber Security, QA Automation, and Network Engineering.
+[List Bullet] P161: Job Descriptions (`/jobs/`): Standardized competency guidelines for various tech roles.
+[List Bullet] P162: Learning Resources (`/resources/`): Curated lists of courses, certifications, and reference material for cloud, AI, security, and software development.
+[List Bullet] P163: Skill Descriptions (`/skills/`): Core skill guides covering Docker, Kubernetes, Python, Machine Learning, RAG, and CI/CD.
+[Heading 1] P164: 17. Gemini API / LLM Integration
+[List Bullet] P165: The application integrates with Large Language Model APIs (Hugging Face Inference API / Google Gemini API). The connection is configured centrally via `app/core/config.py` using secure environment variables (`HF_TOKEN` / `GEMINI_API_KEY`). The LLM client executes chat completions with `temperature=0` to guarantee deterministic, reproducible JSON responses.
+[Heading 1] P166: 18. Prompt Engineering
+[Normal] P167: To ensure reliability and strict adherence to JSON schemas, prompt templates incorporate negative constraints and structure enforcement:
+[Normal] P168: Example Prompt Template (Resume Analyzer):
+"You are a Resume Parsing API. Your job is ONLY to extract information from the resume.
+IMPORTANT RULES:
+- Return ONLY a valid JSON object.
+- Do NOT explain anything.
+- Do NOT use markdown code blocks (```json).
+- Every key must exist. If information is missing, return an empty string or empty list.
+
+Return EXACTLY this schema:
+{
+    "summary": "",
+    "skills": [],
+    "education": [],
+    "experience": []
+}
+
+Resume Text: {resume_text}" 
+[Heading 1] P173: 19. Frontend Implementation
+[Normal] P174: The frontend is implemented entirely in Vanilla JavaScript ES6, HTML5, and CSS3 without external frameworks, meeting strict SRS constraints:
+[List Bullet] P175: Design Aesthetics: Modern dark-mode palette, custom glassmorphism containers, smooth CSS transitions, and responsive grid layouts.
+[List Bullet] P176: Modular JS Architecture: `auth.js` manages JWT storage in `localStorage`, `upload.js` handles drag-and-drop file submit, `analysis.js` dynamically renders skill badges and timeline nodes, and `jobs.js` handles match rendering.
+[Heading 1] P177: 20. User Flow
+[List Bullet] P178: The end-to-end candidate user journey follows these steps:
+[List Bullet] P179: Registration & Authentication: User creates an account on `register.html` and logs in on `login.html`, receiving a JWT token.
+[List Bullet] P180: Resume Upload: User uploads CV (.pdf/.docx) via `upload.html` with instant preview and parsing status.
+[List Bullet] P181: Resume Analysis View: User views extracted skills, experience, and AI summary on `analysis.html`.
+[List Bullet] P182: Job Matching & Recommendations: User navigates to `jobs.html` or `recommendations.html` to evaluate match percentage against roles.
+[List Bullet] P183: Career Improvement: User checks `improvement.html` for skill gap insights and learning roadmaps.
+[Heading 1] P184: 21. Job Management
+[List Bullet] P185: The Job Management module allows creating and maintaining job listings within the database. Endpoints in `routers/jobs.py` provide full CRUD capability, allowing administrators or recruiters to add job titles, company details, required qualifications, and experience expectations.
+[Heading 1] P186: 22. Job Search
+[List Bullet] P187: The Job Search functionality enables candidates to search through available database listings. Users can filter jobs by keyword query, role title, required technical skills, or location.
+[Heading 1] P188: 23. Validation & Error Handling
+[List Bullet] P189: Client-Side Validation: Form inputs, email syntax, and file extensions (.pdf/.docx) are validated before dispatching HTTP requests.
+[List Bullet] P190: File Upload Safety: Server verifies file headers and rejects unsupported mime types with HTTP 400 Bad Request.
+[List Bullet] P191: HTTP Status Codes: Standard status codes are returned (HTTP 200 OK, 201 Created, 401 Unauthorized, 404 Not Found, 500 Internal Server Error).
+[Heading 1] P192: 24. Security
+[List Bullet] P193: Password Hashing: User passwords are never stored in plain text; they are hashed using `passlib` with `bcrypt` salt.
+[List Bullet] P194: JWT Authentication: State-less JWT tokens signed with a secret key secure all protected endpoints.
+[List Bullet] P195: CORS Security: FastAPI CORS middleware configured to restrict unauthorized cross-origin requests.
+[Heading 1] P196: 25. Testing
+[List Bullet] P197: Backend API Testing: Endpoints verified via FastAPI Interactive OpenAPI documentation (`/docs`) and manual curl HTTP requests.
+[List Bullet] P198: Resume Parser Unit Tests: Tested text extraction accuracy across sample CVs in both PDF and DOCX formats.
+[Heading 1] P199: 26. AI & RAG Testing
+[Heading 1] P203: 27. Results & Screenshots
+[Heading 1] P208: 28. Challenges & Solutions
+[Normal] P209: 1. Unstructured Resume Formatting: Resumes vary drastically in layout. 
+[Normal] P210: Solution: Combined robust text extraction (`pdfplumber` + `python-docx`) with zero-shot LLM formatting.
+[Normal] P211: 2. LLM Output Reliability: Standard LLMs often wrap JSON in markdown or intro text. 
+[Normal] P212: Solution: Designed strict system prompts enforcing JSON-only output and setting `temperature=0`.
+[Normal] P213: 3. Multi-Branch Team Coordination: Code was distributed across feature branches. 
+[Normal] P214: Solution: Established a unified architectural merge plan.
+[Heading 1] P215: 29. Limitations
+[List Paragraph] P216: External API Dependency: System relies on external LLM inference endpoints (Hugging Face / Gemini API) requiring internet connectivity.
+[List Paragraph] P217: Image-Based PDFs: Scanned PDF files containing images without OCR text layers cannot be parsed without Tesseract OCR integration.
+[Heading 1] P218: 30. Future Enhancements
+[List Paragraph] P219: Automated Job Scraping: Integrate background web scrapers to dynamically import live job listings from external boards.
+[List Paragraph] P220: Interactive AI Career Chatbot: Implement a real-time conversational agent allowing candidates to chat with their resume advisor.
+[List Paragraph] P221: OCR Support: Add Tesseract OCR for parsing scanned resume images.
+[Heading 1] P236: 31. Conclusion
+[Normal] P237: The AI Resume Analyzer successfully demonstrates the powerful integration of modern web technologies with Artificial Intelligence and Retrieval-Augmented Generation. By automating resume parsing, ATS match scoring, and personalized skill gap analysis, the application delivers significant value to job seekers while adhering strictly to prescribed technology constraints.
+
+--- TABLE 0 ---
+Req ID | Requirement Name | Detailed Description
+FR-1 | User Authentication | User registration, secure password hashing, JWT login token issuance, and logout functionality.
+FR-2 | Resume Upload | Support for uploading PDF (.pdf) and Word (.docx) documents with file size and format validation.
+FR-3 | Resume Analysis | Extract technical skills, soft skills, education background, work history, and generate an executive summary.
+FR-4 | Job Recommendation | Compare candidate resumes with stored job descriptions, calculate match score (0-100%), and explain scores.
+FR-5 | Resume Improvement | Highlight missing technical skills, weaknesses, recommended certifications, and structured learning roadmaps.
+FR-6 | Job Management | CRUD operations for job listings (Create, Read, Edit, Delete job postings in the database).
+FR-7 | Job Search | Filter and search available job opportunities by title, required skills, and key criteria.
+
+--- TABLE 1 ---
+HTTP Method | Endpoint Path | Auth Required | Description
+POST | /api/auth/register | No | Register a new user with email, name, and password.
+POST | /api/auth/login | No | Authenticate user credentials and return JWT Bearer token.
+POST | /api/resume/upload | Yes (JWT) | Upload CV file (.pdf/.docx), extract raw text, save metadata.
+GET / POST | /api/resume/analyze | Yes (JWT) | Trigger Resume Analyzer Agent to parse CV into JSON structure.
+GET / POST | /api/jobs/ | Yes (JWT) | List available jobs, search jobs, or create new job posting.
+POST | /api/match/evaluate | Yes (JWT) | Trigger Job Matching Agent to compute match score against a job.
+
+--- TABLE 2 ---
+⚠️ [INCOMPLETE - Career Advisor Agent Implementation]
+File `career_agent.py` is currently incomplete in the codebase. Add implementation details for course recommendations, skill gap roadmaps, and career Q&A handling once completed.
+
+--- TABLE 3 ---
+⚠️ [INCOMPLETE - RAG Endpoint Integration & Vector Store Finalization]
+The RAG pipeline modules exist in the `Alaa_RAG` branch. Complete the integration of the RAG retriever with the FastAPI endpoints in `main.py` when finalized.
+
+--- TABLE 4 ---
+⚠️ [INCOMPLETE - AI & RAG Benchmarking & Test Metrics]
+Insert precision/recall metrics, LLM JSON compliance rate, and RAG vector search latency benchmarks here once formal AI testing is completed.
