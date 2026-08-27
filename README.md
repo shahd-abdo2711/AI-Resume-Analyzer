@@ -7,7 +7,7 @@
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)
 ![JavaScript](https://img.shields.io/badge/Frontend-Vanilla%20JS-F7DF1E?logo=javascript)
 ![AI](https://img.shields.io/badge/AI-LLM%20%7C%20RAG-purple)
-![License](https://img.shields.io/badge/License-MIT-green)
+ 
 
 ---
 
