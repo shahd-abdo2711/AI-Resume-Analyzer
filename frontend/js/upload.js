@@ -1,6 +1,4 @@
-/* =========================================================
-   upload.js — Drag & drop resume upload connected to FastAPI
-   ========================================================= */
+ 
 (function () {
   "use strict";
 
@@ -63,7 +61,7 @@
           window.App.toast("Please log in to upload resumes.", "warning");
           if (analyzeBtn) {
             analyzeBtn.disabled = false;
-            analyzeBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Analyze with AI';
+            analyzeBtn.innerHTML = 'Analyze with AI';
           }
           return;
         }
@@ -72,13 +70,13 @@
           window.App.toast("Analysis complete — opening report...", "success");
           setTimeout(function() {
             window.location.href = "analysis.html";
-          }, 500);
+          }, 300);
         } else {
           var errData = await res.json().catch(function() { return {}; });
           window.App.toast(errData.detail || "Failed to analyze resume.", "error");
           if (analyzeBtn) {
             analyzeBtn.disabled = false;
-            analyzeBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Analyze with AI';
+            analyzeBtn.innerHTML = 'Analyze with AI';
           }
         }
       } catch (err) {
@@ -107,7 +105,7 @@
 
       if (analyzeBtn) {
         analyzeBtn.disabled = false;
-        analyzeBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Analyze with AI';
+        analyzeBtn.innerHTML = 'Analyze with AI';
       }
 
       document.getElementById("removeFile").addEventListener("click", function (e) {
@@ -117,7 +115,7 @@
         preview.innerHTML = "";
         if (analyzeBtn) {
           analyzeBtn.disabled = true;
-          analyzeBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Analyze with AI';
+          analyzeBtn.innerHTML = 'Analyze with AI';
         }
         input.value = "";
       });
@@ -153,7 +151,10 @@
         if (fileToUpload) {
           startUpload(fileToUpload);
         } else {
-          window.App.toast("Please select a resume file first.", "error");
+          window.App && window.App.toast ? window.App.toast("Opening analysis page…", "info") : null;
+          setTimeout(function () {
+            window.location.href = "analysis.html";
+          }, 300);
         }
       });
     }

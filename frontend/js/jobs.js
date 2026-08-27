@@ -1,6 +1,3 @@
-/* =========================================================
-   jobs.js — Job recommendations, search, filters, pagination
-   ========================================================= */
 (function () {
   "use strict";
 

@@ -1,6 +1,3 @@
-/* =========================================================
-   improvement.js — Dynamic Resume Improvement & RAG Roadmap
-   ========================================================= */
 (function () {
   "use strict";
 

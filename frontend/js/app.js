@@ -1,19 +1,3 @@
- 
-/* =========================================================
-   app.js — Shared shell, UI kit & API helpers
-
-   - Sidebar + navbar injection
-   - Mobile drawer
-   - Dropdowns
-   - Ripple effects
-   - Toast notifications
-   - Modal
-   - Progress / chart animations
-   - FastAPI connection helpers
-   - Authentication helpers
-   - Load real logged-in user from /auth/me
-   ========================================================= */
-
 (function () {
   "use strict";
 
@@ -722,11 +706,7 @@
 
       '<a class="brand" href="index.html">' +
 
-      '<span class="brand-logo">' +
-
-      '<i class="fa-solid fa-brain"></i>' +
-
-      "</span>" +
+        
 
       '<span>Resume<span class="gradient-text">AI</span></span>' +
 
@@ -744,30 +724,7 @@
       navHtml(
         NAV_ACCOUNT,
         page
-      ) +
-
-      '<div class="sidebar-foot card" style="margin-top:auto;background:var(--primary-soft);border:none">' +
-
-      '<p style="font-size:13px;color:var(--text);font-weight:600">' +
-
-      "Pro plan" +
-
-      "</p>" +
-
-      '<p style="font-size:12px;margin:4px 0 10px">' +
-
-      "12 of 20 AI analyses used" +
-
-      "</p>" +
-
-      '<div class="progress">' +
-
-      '<span style="width:60%"></span>' +
-
-      "</div>" +
-
-      "</div>";
-
+      )  
 
     /* =======================================================
        Mobile Backdrop
@@ -834,15 +791,6 @@
       '<i data-theme-icon class="fa-solid fa-moon"></i>' +
 
       "</button>" +
-
-
-      '<button class="icon-btn" aria-label="Notifications">' +
-
-      '<i class="fa-solid fa-bell"></i>' +
-
-      "</button>" +
-
-
       '<div class="dropdown" id="userMenu">' +
 
 

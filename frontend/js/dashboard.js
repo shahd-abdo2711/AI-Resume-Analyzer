@@ -1,6 +1,3 @@
-/* =========================================================
-   dashboard.js — Dynamic Dashboard rendering from AI Agent
-   ========================================================= */
 (function () {
   "use strict";
 
