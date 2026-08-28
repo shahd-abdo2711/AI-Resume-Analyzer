@@ -5,14 +5,29 @@
   "use strict";
 
   var JOBS = [
-    { title: "Senior Frontend Engineer", company: "Nimbus Labs", logo: "NL", location: "San Francisco, CA", type: "Full-time", level: "Senior", salary: "$150k – $185k", match: 92, skills: ["React", "TypeScript", "Design Systems"], why: "Your design-system leadership at Brightwave maps directly onto their component platform team. 8 of 10 required skills matched." },
-    { title: "UI Engineer, Design Systems", company: "Palette", logo: "PA", location: "Remote", type: "Full-time", level: "Mid", salary: "$130k – $160k", match: 88, skills: ["CSS", "React", "Accessibility"], why: "Strong accessibility and CSS depth in your resume align with their WCAG-first roadmap." },
-    { title: "React Developer", company: "Northstar", logo: "NS", location: "Austin, TX", type: "Hybrid", level: "Mid", salary: "$120k – $145k", match: 84, skills: ["React", "Redux", "Testing"], why: "Solid React match; adding Playwright experience would push this above 90%." },
-    { title: "Frontend Platform Engineer", company: "Corely", logo: "CO", location: "Remote", type: "Contract", level: "Senior", salary: "$95/hr", match: 79, skills: ["TypeScript", "Vite", "CI/CD"], why: "Great tooling fit, but the role expects advanced TypeScript which is currently a gap." },
-    { title: "Product Engineer", company: "Havenly", logo: "HV", location: "New York, NY", type: "Full-time", level: "Mid", salary: "$125k – $150k", match: 76, skills: ["JavaScript", "Node.js", "Product Sense"], why: "Your product mindset fits; backend Node exposure is lighter than they prefer." },
-    { title: "Web Performance Engineer", company: "Fleetwork", logo: "FW", location: "Remote", type: "Full-time", level: "Senior", salary: "$140k – $170k", match: 74, skills: ["Performance", "JavaScript", "Metrics"], why: "Your Lighthouse improvements are relevant; deeper profiling experience would help." },
-    { title: "Junior Frontend Developer", company: "Bloomtech", logo: "BT", location: "Chicago, IL", type: "Full-time", level: "Junior", salary: "$85k – $100k", match: 68, skills: ["HTML", "CSS", "JavaScript"], why: "Below your seniority level, but a fast-growing team with strong mentorship culture." },
-    { title: "Design Technologist", company: "Studio Arc", logo: "SA", location: "Remote", type: "Part-time", level: "Mid", salary: "$70/hr", match: 65, skills: ["CSS", "Figma", "Prototyping"], why: "Creative fit based on your portfolio projects; less engineering depth required." },
+    // --- AI / Data Science Track ---
+    { title: "Senior Data Scientist & AI Specialist", company: "Tensor AI Labs", logo: "TA", location: "Cairo / Remote", type: "Full-time", level: "Senior", salary: "$120k – $150k", match: 95, skills: ["Python", "SQL", "Machine Learning", "NLP"], why: "Your strong background in Python, Machine Learning, and NLP models matches 9 of 10 core requirements." },
+    { title: "Machine Learning Engineer", company: "DeepData Intelligence", logo: "DD", location: "Remote", type: "Full-time", level: "Senior", salary: "$110k – $140k", match: 91, skills: ["PyTorch", "TensorFlow", "Python", "Deep Learning"], why: "Your experience building predictive models and Data Analysis aligns directly with their ML inference pipeline." },
+    { title: "NLP & Conversational AI Engineer", company: "Cognitive Labs", logo: "CL", location: "Alexandria / Remote", type: "Full-time", level: "Mid", salary: "$95k – $125k", match: 87, skills: ["NLP", "Python", "Scikit-Learn", "RAG"], why: "Your Natural Language Processing projects and AI solution development fit their RAG platform team." },
+    { title: "Data Analyst & Business Intelligence", company: "Insight Data Systems", logo: "ID", location: "Remote", type: "Contract", level: "Mid", salary: "$75/hr", match: 82, skills: ["SQL", "Python", "Pandas", "NumPy"], why: "Solid SQL database querying and data modeling depth maps onto their analytics engine." },
+
+    // --- Frontend Track ---
+    { title: "Senior Frontend Engineer", company: "Nimbus Labs", logo: "NL", location: "San Francisco, CA", type: "Full-time", level: "Senior", salary: "$150k – $185k", match: 92, skills: ["React", "TypeScript", "HTML", "CSS"], why: "Your design-system leadership and React expertise map directly onto their component platform team." },
+    { title: "UI Engineer, Design Systems", company: "Palette", logo: "PA", location: "Remote", type: "Full-time", level: "Mid", salary: "$130k – $160k", match: 88, skills: ["CSS", "SASS", "React", "Tailwind"], why: "Strong accessibility and CSS depth in your resume align with their WCAG-first roadmap." },
+    { title: "React & Next.js Developer", company: "Northstar", logo: "NS", location: "Austin, TX", type: "Hybrid", level: "Mid", salary: "$120k – $145k", match: 84, skills: ["React", "Next.js", "JavaScript"], why: "Solid React match; adding state management experience would push this above 90%." },
+
+    // --- Backend & Full Stack Track ---
+    { title: "Backend Engineer (FastAPI / Python)", company: "PyTech Corp", logo: "PT", location: "Cairo, Egypt", type: "Full-time", level: "Mid", salary: "$90k – $115k", match: 89, skills: ["Python", "FastAPI", "PostgreSQL", "Docker"], why: "Your REST API development and Python backend architecture fit their microservices squad." },
+    { title: "Full Stack Engineer (Node & React)", company: "CodeCore", logo: "CC", location: "Remote", type: "Full-time", level: "Senior", salary: "$110k – $135k", match: 86, skills: ["React", "Node.js", "Express", "MongoDB"], why: "Your full stack projects and web application architecture map directly onto their API squad." },
+
+    // --- Mobile Track ---
+    { title: "Flutter & Mobile Developer", company: "AppVerse", logo: "AV", location: "Remote", type: "Full-time", level: "Mid", salary: "$95k – $120k", match: 85, skills: ["Flutter", "Dart", "REST API", "Mobile"], why: "Mobile application development and cross-platform architecture align with their mobile team." },
+
+    // --- Cyber Security Track ---
+    { title: "Cyber Security Analyst", company: "SecureNet", logo: "SN", location: "Cairo, Egypt", type: "Full-time", level: "Mid", salary: "$85k – $110k", match: 83, skills: ["Cyber Security", "Network Safety", "Linux", "Python"], why: "Security protocols and analytical troubleshooting match their SOC monitoring team." },
+
+    // --- DevOps Track ---
+    { title: "DevOps & Cloud Engineer", company: "CloudScale", logo: "CS", location: "Remote", type: "Full-time", level: "Senior", salary: "$130k – $160k", match: 80, skills: ["Docker", "Kubernetes", "AWS", "CI/CD"], why: "Cloud containerization and CI/CD automation align with their platform architecture." }
   ];
 
   var PER_PAGE = 4;
@@ -65,10 +80,191 @@
     if (window.App) window.App.animateMeters();
   }
 
-  function initRecommendations() {
+  async function initRecommendations() {
     var grid = document.getElementById("recoGrid");
     if (!grid) return;
-    renderGrid(grid, JOBS.slice(0, 6), true);
+
+    var recoPageSubtitle = document.getElementById("recoPageSubtitle");
+    var topMatchPercent = document.getElementById("topMatchPercent");
+    var topMatchRole = document.getElementById("topMatchRole");
+    var aiMatchInsightsText = document.getElementById("aiMatchInsightsText");
+
+    var activeJobs = JOBS; // fallback default
+
+    try {
+      var res = await apiFetch("/resumes/latest/analysis");
+      if (res && res.ok) {
+        var data = await res.json();
+        var skillsPayload = typeof data.skills === "string" ? JSON.parse(data.skills) : (data.skills || {});
+        var jobTitle = "Candidate";
+        var skills = [];
+        var scores = {};
+
+        if (typeof skillsPayload === "object" && skillsPayload !== null && !Array.isArray(skillsPayload)) {
+          jobTitle = skillsPayload.job_title || jobTitle;
+          skills = skillsPayload.technical || [];
+          scores = skillsPayload.scores || {};
+        } else if (Array.isArray(skillsPayload)) {
+          skills = skillsPayload;
+        }
+
+        var overallScore = scores.overall_score !== undefined ? scores.overall_score : 85;
+        var atsReadability = scores.ats_readability !== undefined ? scores.ats_readability : 80;
+        var keywordCoverage = scores.keyword_coverage !== undefined ? scores.keyword_coverage : 75;
+
+        var topPercentEl = document.getElementById("topMatchPercent");
+        var topRingEl = document.getElementById("recoTopMatchRing");
+        if (topPercentEl) topPercentEl.textContent = overallScore + "%";
+        if (topRingEl) topRingEl.style.setProperty("--val", overallScore);
+
+        var techMatchEl = document.getElementById("recoTechMatchPercent");
+        var techMeterEl = document.getElementById("recoTechMatchMeter");
+        if (techMatchEl) techMatchEl.textContent = overallScore + "%";
+        if (techMeterEl) techMeterEl.setAttribute("data-progress", overallScore);
+
+        var expMatchEl = document.getElementById("recoExpMatchPercent");
+        var expMeterEl = document.getElementById("recoExpMatchMeter");
+        if (expMatchEl) expMatchEl.textContent = atsReadability + "%";
+        if (expMeterEl) expMeterEl.setAttribute("data-progress", atsReadability);
+
+        var domainMatchEl = document.getElementById("recoDomainMatchPercent");
+        var domainMeterEl = document.getElementById("recoDomainMatchMeter");
+        if (domainMatchEl) domainMatchEl.textContent = keywordCoverage + "%";
+        if (domainMeterEl) domainMeterEl.setAttribute("data-progress", keywordCoverage);
+
+        if (recoPageSubtitle) {
+          recoPageSubtitle.textContent = "AI job recommendations tailored specifically for " + jobTitle + " based on your latest uploaded resume.";
+        }
+        if (topMatchRole) topMatchRole.textContent = jobTitle;
+        if (aiMatchInsightsText) {
+          aiMatchInsightsText.innerHTML = "Your latest resume demonstrates strong alignment with <strong>" + jobTitle + "</strong> positions. Top skills matched: <strong>" + (skills.slice(0, 4).join(", ") || "Technical Skills") + "</strong>.";
+        }
+
+        var titleLower = jobTitle.toLowerCase();
+        if (titleLower.includes("data") || titleLower.includes("machine learning") || titleLower.includes("ai") || titleLower.includes("nlp")) {
+          activeJobs = [
+            {
+              title: "Senior Data Scientist & AI Specialist",
+              company: "Tensor AI Labs",
+              logo: "TA",
+              location: "Cairo / Remote",
+              type: "Full-time",
+              level: "Senior",
+              salary: "$120k – $150k",
+              match: 95,
+              skills: skills.slice(0, 3).concat(["Deep Learning"]),
+              why: "Your strong background in " + (skills[0] || "Python") + ", " + (skills[1] || "Machine Learning") + ", and NLP pipelines matches 9 of 10 core requirements."
+            },
+            {
+              title: "Machine Learning Engineer",
+              company: "DeepData Intelligence",
+              logo: "DD",
+              location: "Remote",
+              type: "Full-time",
+              level: "Mid-Senior",
+              salary: "$110k – $140k",
+              match: 91,
+              skills: skills.slice(0, 3).concat(["PyTorch"]),
+              why: "Your experience building predictive models and " + (skills[2] || "Data Analysis") + " aligns directly with their ML inference pipeline."
+            },
+            {
+              title: "NLP & Conversational AI Engineer",
+              company: "Cognitive Labs",
+              logo: "CL",
+              location: "Hybrid (Alexandria)",
+              type: "Full-time",
+              level: "Mid",
+              salary: "$95k – $125k",
+              match: 87,
+              skills: ["NLP", "Python", "Transformers"],
+              why: "Your Natural Language Processing projects and AI solution development fit their RAG platform team."
+            },
+            {
+              title: "Data Analyst & Business Intelligence",
+              company: "Insight Data Systems",
+              logo: "ID",
+              location: "Remote",
+              type: "Contract",
+              level: "Mid",
+              salary: "$75/hr",
+              match: 82,
+              skills: ["SQL", "Python", "Pandas"],
+              why: "Solid SQL database querying and data modeling depth maps onto their analytics engine."
+            }
+          ];
+        } else if (titleLower.includes("frontend") || titleLower.includes("react") || titleLower.includes("web") || titleLower.includes("ui")) {
+          activeJobs = [
+            {
+              title: "Senior Frontend Engineer",
+              company: "Nimbus Labs",
+              logo: "NL",
+              location: "San Francisco, CA (Remote)",
+              type: "Full-time",
+              level: "Senior",
+              salary: "$140k – $170k",
+              match: 94,
+              skills: skills.slice(0, 3).concat(["React", "CSS"]),
+              why: "Your frontend expertise in " + (skills[0] || "JavaScript") + " and modern web design aligns with their UI component team."
+            },
+            {
+              title: "React & UI Developer",
+              company: "Palette Systems",
+              logo: "PS",
+              location: "Remote",
+              type: "Full-time",
+              level: "Mid",
+              salary: "$115k – $135k",
+              match: 89,
+              skills: skills.slice(0, 3).concat(["HTML", "SASS"]),
+              why: "Strong responsive web UI engineering in your resume fits their accessibility roadmap."
+            },
+            {
+              title: "Full Stack Engineer (Node & React)",
+              company: "CodeCore",
+              logo: "CC",
+              location: "Cairo, Egypt",
+              type: "Full-time",
+              level: "Mid-Senior",
+              salary: "$90k – $110k",
+              match: 85,
+              skills: ["React", "Node.js", "Express"],
+              why: "Your full stack projects and web application architecture map directly onto their API squad."
+            }
+          ];
+        } else {
+          activeJobs = [
+            {
+              title: jobTitle + " (Core Platform)",
+              company: "TechNexus",
+              logo: "TN",
+              location: "Remote / Hybrid",
+              type: "Full-time",
+              level: "Mid-Senior",
+              salary: "$100k – $130k",
+              match: 92,
+              skills: skills.slice(0, 3),
+              why: "Your extracted technical skills (" + (skills.slice(0, 3).join(", ") || "Engineering") + ") match their core software development needs."
+            },
+            {
+              title: "Software Engineer – AI & Cloud",
+              company: "CloudScale",
+              logo: "CS",
+              location: "Remote",
+              type: "Full-time",
+              level: "Mid",
+              salary: "$90k – $120k",
+              match: 86,
+              skills: skills.slice(0, 3),
+              why: "Strong engineering background and project experience align with their platform architecture."
+            }
+          ];
+        }
+      }
+    } catch(err) {
+      console.error("Recommendations fetch error:", err);
+    }
+
+    renderGrid(grid, activeJobs, true);
   }
 
   function initSearch() {

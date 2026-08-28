@@ -1,3 +1,4 @@
+ 
 /* =========================================================
    app.js — Shared shell, UI kit & API helpers
 
@@ -745,7 +746,27 @@
         page
       ) +
 
-      "";
+      '<div class="sidebar-foot card" style="margin-top:auto;background:var(--primary-soft);border:none">' +
+
+      '<p style="font-size:13px;color:var(--text);font-weight:600">' +
+
+      "Pro plan" +
+
+      "</p>" +
+
+      '<p style="font-size:12px;margin:4px 0 10px">' +
+
+      "12 of 20 AI analyses used" +
+
+      "</p>" +
+
+      '<div class="progress">' +
+
+      '<span style="width:60%"></span>' +
+
+      "</div>" +
+
+      "</div>";
 
 
     /* =======================================================
