@@ -12,6 +12,7 @@ function getToken() {
 
 
 async function apiFetch(endpoint, options = {}) {
+
     const token = getToken();
 
     const headers = {
@@ -19,28 +20,29 @@ async function apiFetch(endpoint, options = {}) {
     };
 
     if (token) {
-        headers["Authorization"] = `Bearer ${token}`;
+
+        headers["Authorization"] =
+            `Bearer ${token}`;
+
     }
 
-    try {
-        const response = await fetch(
-            `${API_URL}${endpoint}`,
-            {
-                ...options,
-                headers: headers
-            }
-        );
-
-        if (response && response.status === 401) {
-            localStorage.removeItem("access_token");
-            sessionStorage.removeItem("access_token");
-            window.location.href = "login.html";
-            return response;
+    const response = await fetch(
+        `${API_URL}${endpoint}`,
+        {
+            ...options,
+            headers: headers
         }
+    );
 
-        return response;
-    } catch (err) {
-        console.error("API fetch network error:", err);
-        return null;
+    if (response.status === 401) {
+
+        localStorage.removeItem("access_token");
+        sessionStorage.removeItem("access_token");
+
+        window.location.href = "login.html";
+
+        return;
     }
+
+    return response;
 }
