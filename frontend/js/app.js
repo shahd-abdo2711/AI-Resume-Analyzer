@@ -808,13 +808,6 @@
       "</button>" +
 
 
-      '<button class="icon-btn" aria-label="Notifications">' +
-
-      '<i class="fa-solid fa-bell"></i>' +
-
-      "</button>" +
-
-
       '<div class="dropdown" id="userMenu">' +
 
 
