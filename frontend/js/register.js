@@ -67,8 +67,9 @@ document.addEventListener("DOMContentLoaded", function () {
             // Call FastAPI
             // =========================
 
+            const baseUrl = window.API_URL || "http://127.0.0.1:8000";
             const response = await fetch(
-                "http://127.0.0.1:8000/auth/register",
+                `${baseUrl}/auth/register`,
                 {
                     method: "POST",
 
@@ -129,15 +130,20 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (error) {
             console.error("Registration error:", error);
 
+            let msg = error.message;
+            if (msg === "Failed to fetch" || error.name === "TypeError") {
+                msg = "Backend server is offline or unreachable. Please start the server at http://127.0.0.1:8000";
+            }
+
             if (registerError) {
                 registerError.textContent =
-                    error.message ||
+                    msg ||
                     "Something went wrong. Please try again.";
 
                 registerError.style.display = "block";
             } else {
                 alert(
-                    error.message ||
+                    msg ||
                     "Something went wrong. Please try again."
                 );
             }

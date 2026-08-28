@@ -46,8 +46,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
 
+            const baseUrl = window.API_URL || "http://127.0.0.1:8000";
             const response = await fetch(
-                "http://127.0.0.1:8000/auth/login",
+                `${baseUrl}/auth/login`,
                 {
                     method: "POST",
 
@@ -109,8 +110,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             console.error("Login error:", error);
 
+            let msg = error.message;
+            if (msg === "Failed to fetch" || error.name === "TypeError") {
+                msg = "Backend server is offline or unreachable. Please start the server at http://127.0.0.1:8000";
+            }
+
             loginError.textContent =
-                error.message ||
+                msg ||
                 "Something went wrong. Please try again.";
 
             loginError.style.display = "block";

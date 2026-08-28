@@ -1,15 +1,11 @@
-const API_URL = "http://127.0.0.1:8000";
-
+const API_URL = window.API_URL || "http://127.0.0.1:8000";
 
 function getToken() {
-
     return (
         localStorage.getItem("access_token") ||
         sessionStorage.getItem("access_token")
     );
-
 }
-
 
 async function apiFetch(endpoint, options = {}) {
     const token = getToken();
@@ -34,7 +30,10 @@ async function apiFetch(endpoint, options = {}) {
         if (response && response.status === 401) {
             localStorage.removeItem("access_token");
             sessionStorage.removeItem("access_token");
-            window.location.href = "login.html";
+            var path = window.location.pathname;
+            if (!path.endsWith("login.html") && !path.endsWith("register.html")) {
+                window.location.href = "login.html";
+            }
             return response;
         }
 
@@ -44,3 +43,7 @@ async function apiFetch(endpoint, options = {}) {
         return null;
     }
 }
+
+window.API_URL = API_URL;
+window.getToken = getToken;
+window.apiFetch = apiFetch;

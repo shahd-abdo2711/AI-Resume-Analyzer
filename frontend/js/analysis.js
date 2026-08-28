@@ -128,20 +128,34 @@
         var email = personalInfo.email || "N/A";
         var phone = personalInfo.phone || "N/A";
         var location = personalInfo.location || "N/A";
-        var linkedin = personalInfo.linkedin || "N/A";
+        var linkedin = personalInfo.linkedin || "";
+        var github = personalInfo.github || "";
+        var portfolio = personalInfo.portfolio || "";
+
+        function formatLink(url) {
+          if (!url) return "N/A";
+          var href = url.startsWith("http") ? url : "https://" + url;
+          return '<a href="' + href + '" target="_blank" rel="noopener" class="link" style="font-size:13px"><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;margin-right:4px"></i>' + url + '</a>';
+        }
 
         profileEl.innerHTML =
           '<div class="mini-row"><span class="stat-label">Full Name</span><strong style="font-size:14px;color:var(--text)">' + fullName + '</strong></div>' +
-          '<div class="mini-row"><span class="stat-label">Target Role</span><strong style="font-size:14px;color:var(--primary)">' + jobTitle + '</strong></div>' +
+          '<div class="mini-row"><span class="stat-label">Target Role</span><strong style="font-size:14px;color:var(--primary)"><i class="fa-solid fa-briefcase" style="margin-right:5px"></i>' + jobTitle + '</strong></div>' +
           '<div class="mini-row"><span class="stat-label">Email</span><strong style="font-size:14px;color:var(--text)">' + email + '</strong></div>' +
           '<div class="mini-row"><span class="stat-label">Phone</span><strong style="font-size:14px;color:var(--text)">' + phone + '</strong></div>' +
           '<div class="mini-row"><span class="stat-label">Location</span><strong style="font-size:14px;color:var(--text)">' + location + '</strong></div>' +
-          '<div class="mini-row"><span class="stat-label">LinkedIn</span><strong style="font-size:14px;color:var(--text)">' + linkedin + '</strong></div>';
+          (linkedin ? '<div class="mini-row"><span class="stat-label">LinkedIn</span>' + formatLink(linkedin) + '</div>' : '') +
+          (github ? '<div class="mini-row"><span class="stat-label">GitHub</span>' + formatLink(github) + '</div>' : '') +
+          (portfolio ? '<div class="mini-row"><span class="stat-label">Portfolio</span>' + formatLink(portfolio) + '</div>' : '');
       }
 
       // Render AI Summary
       if (aiSummaryEl) {
-        aiSummaryEl.textContent = analysisData.summary || "Summary extracted successfully from resume.";
+        var summaryText = analysisData.summary || "Summary extracted successfully from resume.";
+        if (summaryText.trim() === "CAREER OBJECTIVE" || summaryText.trim() === "SUMMARY") {
+          summaryText = "Extracted summary for " + jobTitle + " profile.";
+        }
+        aiSummaryEl.textContent = summaryText;
       }
 
       // Render Technical (Hard) Skills Card & Badges

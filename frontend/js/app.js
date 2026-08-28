@@ -206,144 +206,37 @@
      ========================================================= */
 
   async function apiFetch(endpoint, options) {
+    if (typeof window.apiFetch === "function" && window.apiFetch !== apiFetch) {
+      return await window.apiFetch(endpoint, options);
+    }
 
     options = options || {};
-
-
-    var headers =
-      options.headers || {};
-
-
-    /*
-     * Get authentication token
-     */
+    var headers = options.headers || {};
     var token = getToken();
 
-
-    /*
-     * Add Authorization header
-     * automatically for authenticated requests.
-     */
     if (token) {
-
-      headers["Authorization"] =
-        "Bearer " + token;
-
+      headers["Authorization"] = "Bearer " + token;
     }
 
-
-    /*
-     * Do NOT set application/json
-     * when body is FormData.
-     *
-     * This is important for PDF/DOCX uploads.
-     */
     if (!(options.body instanceof FormData)) {
-
-      /*
-       * Only set JSON content type
-       * if a body exists.
-       */
       if (options.body) {
-
-        headers["Content-Type"] =
-          "application/json";
-
+        headers["Content-Type"] = "application/json";
       }
-
     }
-
 
     options.headers = headers;
 
-
     try {
-
-      var response =
-        await fetch(
-          API_BASE_URL + endpoint,
-          options
-        );
-
-
-      /*
-       * Try to read JSON response
-       */
-      var data = null;
-
-
-      try {
-
-        data = await response.json();
-
-      } catch (error) {
-
-        data = null;
-
+      var response = await fetch((window.API_URL || API_BASE_URL) + endpoint, options);
+      if (response && response.status === 401) {
+        removeToken();
+        localStorage.removeItem("user");
+        sessionStorage.removeItem("user");
       }
-
-
-      /*
-       * Handle HTTP errors
-       */
-      if (!response.ok) {
-
-        var message =
-          "Something went wrong.";
-
-
-        if (data) {
-
-          if (data.detail) {
-
-            message = data.detail;
-
-          } else if (data.message) {
-
-            message = data.message;
-
-          }
-
-        }
-
-
-        /*
-         * If token is invalid/expired
-         */
-        if (
-          response.status === 401
-        ) {
-
-          removeToken();
-
-          localStorage.removeItem(
-            "user"
-          );
-
-          sessionStorage.removeItem(
-            "user"
-          );
-
-        }
-
-
-        throw new Error(message);
-
-      }
-
-
-      return data;
-
-
+      return response;
     } catch (error) {
-
-      console.error(
-        "API Error:",
-        error
-      );
-
-      throw error;
-
+      console.error("API Error:", error);
+      return null;
     }
   }
 
@@ -353,14 +246,13 @@
      ========================================================= */
 
   async function getCurrentUser() {
-
-    return await apiFetch(
-      "/auth/me",
-      {
-        method: "GET"
-      }
-    );
-
+    var res = await apiFetch("/auth/me", { method: "GET" });
+    if (!res || !res.ok) return null;
+    try {
+      return await res.json();
+    } catch (e) {
+      return null;
+    }
   }
 
 

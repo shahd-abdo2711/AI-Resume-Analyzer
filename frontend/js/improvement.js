@@ -58,18 +58,38 @@
         planLead.textContent = "Tailored 6-month career growth roadmap optimized for " + jobTitle + " roles.";
       }
 
-      // Domain-specific Improvement Plans
-      var planData = getPlanForDomain(jobTitle, detectedSkills);
+      // 3. Fetch live AI Improvement Plan from Agent
+      var planRes = await apiFetch("/resumes/latest/improvement");
+      var planData = null;
+
+      if (planRes && planRes.ok) {
+        try {
+          planData = await planRes.json();
+        } catch (e) {
+          planData = null;
+        }
+      }
+
+      if (!planData) {
+        planData = getPlanForDomain(jobTitle, detectedSkills);
+      }
+
+      var missingSkills = planData.missing_skills || planData.missingSkills || [];
+      var certifications = planData.certifications || [];
+      var courses = planData.courses || [];
+      var roadmap = planData.roadmap || [];
+      var advisorNote = planData.advisor_note || planData.advisorNote || "";
 
       // Render Missing Skills
       if (missingSkillsContainer) {
-        missingSkillsContainer.innerHTML = list(planData.missingSkills, function (item) {
+        missingSkillsContainer.innerHTML = list(missingSkills, function (item) {
           var badgeClass = item.priority === "High" ? "danger" : item.priority === "Medium" ? "warning" : "success";
+          var progress = item.progress || item.level || 45;
           return (
             '<div><div class="row" style="justify-content:space-between">' +
             '<span style="font-size:14px;font-weight:500">' + item.skill + '</span>' +
             '<span class="badge badge-' + badgeClass + '">' + item.priority + '</span></div>' +
-            '<div class="progress ' + badgeClass + '" style="margin-top:8px"><span data-progress="' + item.progress + '"></span></div>' +
+            '<div class="progress ' + badgeClass + '" style="margin-top:8px"><span data-progress="' + progress + '"></span></div>' +
             '<p style="font-size:13px;margin-top:6px;color:var(--muted)">' + item.reason + '</p></div>'
           );
         });
@@ -77,7 +97,7 @@
 
       // Render Suggested Certifications
       if (certsContainer) {
-        certsContainer.innerHTML = list(planData.certifications, function (c) {
+        certsContainer.innerHTML = list(certifications, function (c) {
           var bClass = c.impact === "High" ? "danger" : "warning";
           return (
             '<div class="mini-row"><div><strong style="font-size:14px">' + c.name + '</strong>' +
@@ -89,27 +109,28 @@
 
       // Render Suggested Courses
       if (coursesContainer) {
-        coursesContainer.innerHTML = list(planData.courses, function (c) {
+        coursesContainer.innerHTML = list(courses, function (c) {
+          var boost = c.score_boost || c.scoreBoost || 5;
           return (
             '<tr><td>' + c.name + '</td><td>' + c.provider + '</td><td>' + c.length + '</td>' +
-            '<td><span class="badge badge-danger">+' + c.scoreBoost + ' pts</span></td></tr>'
+            '<td><span class="badge badge-danger">+' + boost + ' pts</span></td></tr>'
           );
         });
       }
 
       // Render Career Roadmap Timeline
       if (roadmapContainer) {
-        roadmapContainer.innerHTML = list(planData.roadmap, function (r) {
+        roadmapContainer.innerHTML = list(roadmap, function (r) {
           return (
             '<div class="timeline-item"><strong style="font-size:14px;color:var(--primary)">' + r.step + ' — ' + r.title + '</strong>' +
-            '<p style="font-size:13px;margin-top:4px">' + r.desc + '</p></div>'
+            '<p style="font-size:13px;margin-top:4px;line-height:1.5">' + r.desc + '</p></div>'
           );
         });
       }
 
       // Render AI Advisor Note
       if (advisorNoteEl) {
-        advisorNoteEl.textContent = planData.advisorNote;
+        advisorNoteEl.textContent = advisorNote;
       }
 
       if (window.App) window.App.animateMeters();

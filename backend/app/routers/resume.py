@@ -67,3 +67,13 @@ def get_resume_analysis(
         db,
         resume_id
     )
+
+@router.get("/latest/improvement")
+def get_latest_resume_improvement(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    return resume_service.get_latest_improvement_plan(
+        db,
+        current_user.id
+    )

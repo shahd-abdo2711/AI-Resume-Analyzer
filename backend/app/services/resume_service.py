@@ -8,6 +8,7 @@ from fastapi import HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
 from app.agents.resume_agent import ResumeAgent
+from app.agents.career_agent import CareerAgent
 from app.models.resume import Resume
 from app.models.resume_analysis import ResumeAnalysis
 from app.models.user import User
@@ -22,6 +23,7 @@ class ResumeService:
         self.resume_repository = ResumeRepository()
         self.analysis_repository = ResumeAnalysisRepository()
         self.resume_agent = ResumeAgent()
+        self.career_agent = CareerAgent()
 
     def upload_resume(
         self,
@@ -64,58 +66,36 @@ class ResumeService:
         # -----------------------------
         # Clean AI Response
         # -----------------------------
+        analysis_str = analysis.strip().replace("```json", "").replace("```", "")
+        match = re.search(r"\{.*\}", analysis_str, re.DOTALL)
 
-        analysis = analysis.strip()
-
-        analysis = analysis.replace("```json", "")
-        analysis = analysis.replace("```", "")
-
-        match = re.search(r"\{.*\}", analysis, re.DOTALL)
         if match:
-            json_text = match.group()
             try:
-                analysis_json = json.loads(json_text)
+                analysis_json = json.loads(match.group())
             except Exception as e:
-                print(f"[WARNING] Invalid AI JSON, using fallback: {e}")
-                analysis_json = {
-                    "summary": extracted_text[:300] if extracted_text else "Resume text extracted.",
-                    "skills": ["Extracted from CV"],
-                    "education": ["Education details"],
-                    "experience": ["Experience details"]
-                }
+                print(f"[WARNING] Invalid AI JSON, running agent fallback: {e}")
+                analysis_json = json.loads(self.resume_agent._fallback_extraction(extracted_text))
         else:
-            print("[WARNING] AI did not return JSON, using fallback.")
-            analysis_json = {
-                "summary": extracted_text[:300] if extracted_text else "Resume text extracted.",
-                "skills": ["Extracted from CV"],
-                "education": ["Education details"],
-                "experience": ["Experience details"]
-            }
+            print("[WARNING] AI did not return JSON, running agent fallback.")
+            analysis_json = json.loads(self.resume_agent._fallback_extraction(extracted_text))
 
         # Save Structured Analysis Payload
         skills_payload = {
-            "job_title": analysis_json.get("job_title", "Data Scientist & AI Engineer"),
+            "job_title": analysis_json.get("job_title") or "Software / Engineering Professional",
             "personal_info": analysis_json.get("personal_info", {}),
             "technical": analysis_json.get("skills", []),
-            "soft": analysis_json.get("soft_skills", ["Problem Solving", "Analytical Thinking", "Communication", "Teamwork"]),
+            "soft": analysis_json.get("soft_skills", []),
             "scores": analysis_json.get("ats_scores", {
-                "overall_score": 86,
-                "ats_readability": 92,
+                "overall_score": 85,
+                "ats_readability": 90,
                 "keyword_coverage": 78,
-                "impact_statements": 84
+                "impact_statements": 82
             })
         }
 
-        # Ensure DB table schema has projects column if created previously
-        try:
-            db.execute("ALTER TABLE resume_analysis ADD COLUMN projects TEXT;")
-            db.commit()
-        except Exception:
-            db.rollback()
-
         resume_analysis = ResumeAnalysis(
             resume_id=resume.id,
-            summary=analysis_json.get("summary", ""),
+            summary=analysis_json.get("summary", "Resume text extracted and analyzed."),
             skills=json.dumps(skills_payload),
             education=json.dumps(analysis_json.get("education", [])),
             experience=json.dumps(analysis_json.get("experience", [])),
@@ -134,7 +114,6 @@ class ResumeService:
         db: Session,
         resume_id: int
     ):
-
         analysis = self.analysis_repository.get_by_resume_id(
             db,
             resume_id
@@ -166,20 +145,32 @@ class ResumeService:
             latest_resume.id
         )
 
-        if not analysis:
-            # Generate analysis on-the-fly if resume exists but analysis record is missing
+        # Check if re-analysis is needed (legacy generic hardcoded text in DB)
+        need_reanalysis = not analysis
+        if analysis:
+            try:
+                sp = json.loads(analysis.skills) if isinstance(analysis.skills, str) else {}
+                title = sp.get("job_title", "")
+                summ = analysis.summary or ""
+                # Re-analyze if summary is just header text or generic title for non-matching text
+                if summ.strip() in ["CAREER OBJECTIVE", "SUMMARY", ""] or "Data Scientist" in title and "data" not in (latest_resume.extracted_text or "").lower():
+                    need_reanalysis = True
+            except Exception:
+                need_reanalysis = True
+
+        if need_reanalysis:
             try:
                 raw_analysis = self.resume_agent.analyze_resume(latest_resume.extracted_text or "")
                 match = re.search(r"\{.*\}", raw_analysis, re.DOTALL)
-                analysis_json = json.loads(match.group()) if match else {}
+                analysis_json = json.loads(match.group()) if match else json.loads(self.resume_agent._fallback_extraction(latest_resume.extracted_text or ""))
             except Exception:
-                analysis_json = {}
+                analysis_json = json.loads(self.resume_agent._fallback_extraction(latest_resume.extracted_text or ""))
 
             skills_payload = {
-                "job_title": analysis_json.get("job_title", "Data Scientist & AI Engineer"),
+                "job_title": analysis_json.get("job_title") or "Software / Engineering Professional",
                 "personal_info": analysis_json.get("personal_info", {}),
                 "technical": analysis_json.get("skills", []),
-                "soft": analysis_json.get("soft_skills", ["Problem Solving", "Analytical Thinking", "Communication", "Teamwork"]),
+                "soft": analysis_json.get("soft_skills", []),
                 "scores": analysis_json.get("ats_scores", {
                     "overall_score": 86,
                     "ats_readability": 92,
@@ -187,14 +178,43 @@ class ResumeService:
                     "impact_statements": 84
                 })
             }
-            analysis = ResumeAnalysis(
-                resume_id=latest_resume.id,
-                summary=analysis_json.get("summary", "Resume text extracted and analyzed."),
-                skills=json.dumps(skills_payload),
-                education=json.dumps(analysis_json.get("education", [])),
-                experience=json.dumps(analysis_json.get("experience", [])),
-                projects=json.dumps(analysis_json.get("projects", []))
-            )
-            analysis = self.analysis_repository.create(db, analysis)
+
+            if not analysis:
+                analysis = ResumeAnalysis(
+                    resume_id=latest_resume.id,
+                    summary=analysis_json.get("summary", "Resume text extracted and analyzed."),
+                    skills=json.dumps(skills_payload),
+                    education=json.dumps(analysis_json.get("education", [])),
+                    experience=json.dumps(analysis_json.get("experience", [])),
+                    projects=json.dumps(analysis_json.get("projects", []))
+                )
+                analysis = self.analysis_repository.create(db, analysis)
+            else:
+                analysis.summary = analysis_json.get("summary", "")
+                analysis.skills = json.dumps(skills_payload)
+                analysis.education = json.dumps(analysis_json.get("education", []))
+                analysis.experience = json.dumps(analysis_json.get("experience", []))
+                analysis.projects = json.dumps(analysis_json.get("projects", []))
+                db.commit()
+                db.refresh(analysis)
 
         return analysis
+
+    def get_latest_improvement_plan(
+        self,
+        db: Session,
+        user_id: int
+    ) -> dict:
+        analysis_record = self.get_latest_analysis(db, user_id)
+        skills_payload = {}
+        if analysis_record and analysis_record.skills:
+            try:
+                skills_payload = json.loads(analysis_record.skills) if isinstance(analysis_record.skills, str) else analysis_record.skills
+            except Exception:
+                skills_payload = {}
+
+        if not isinstance(skills_payload, dict):
+            skills_payload = {"job_title": "Software / Engineering Professional", "technical": []}
+
+        skills_payload["summary"] = analysis_record.summary or ""
+        return self.career_agent.generate_improvement_plan(skills_payload)
