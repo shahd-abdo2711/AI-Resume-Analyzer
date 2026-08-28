@@ -1,7 +1,4 @@
-/* =========================================================
-   theme.js — Dark / Light mode with LocalStorage persistence
-   Loaded early (before body render) to avoid theme flashing.
-   ========================================================= */
+ 
 (function () {
   "use strict";
 

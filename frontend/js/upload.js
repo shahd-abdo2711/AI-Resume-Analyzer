@@ -1,6 +1,4 @@
-/* =========================================================
-   upload.js — Drag & drop resume upload connected to FastAPI
-   ========================================================= */
+ 
 (function () {
   "use strict";
 

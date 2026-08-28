@@ -1,18 +1,5 @@
  
-/* =========================================================
-   app.js — Shared shell, UI kit & API helpers
-
-   - Sidebar + navbar injection
-   - Mobile drawer
-   - Dropdowns
-   - Ripple effects
-   - Toast notifications
-   - Modal
-   - Progress / chart animations
-   - FastAPI connection helpers
-   - Authentication helpers
-   - Load real logged-in user from /auth/me
-   ========================================================= */
+ 
 
 (function () {
   "use strict";
@@ -608,11 +595,7 @@
 
       '<a class="brand" href="index.html">' +
 
-      '<span class="brand-logo">' +
-
-      '<i class="fa-solid fa-brain"></i>' +
-
-      "</span>" +
+        
 
       '<span>Resume<span class="gradient-text">AI</span></span>' +
 

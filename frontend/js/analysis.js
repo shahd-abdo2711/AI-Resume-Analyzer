@@ -1,6 +1,4 @@
-/* =========================================================
-   analysis.js — Dynamic Analysis Report from FastAPI Backend
-   ========================================================= */
+ 
 (function () {
   "use strict";
 
