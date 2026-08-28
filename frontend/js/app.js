@@ -75,12 +75,6 @@
       label: "Profile",
       icon: "fa-user",
       href: "profile.html"
-    },
-    {
-      id: "settings",
-      label: "Settings",
-      icon: "fa-gear",
-      href: "profile.html#settings"
     }
   ];
 
@@ -744,29 +738,7 @@
       navHtml(
         NAV_ACCOUNT,
         page
-      ) +
-
-      '<div class="sidebar-foot card" style="margin-top:auto;background:var(--primary-soft);border:none">' +
-
-      '<p style="font-size:13px;color:var(--text);font-weight:600">' +
-
-      "Pro plan" +
-
-      "</p>" +
-
-      '<p style="font-size:12px;margin:4px 0 10px">' +
-
-      "12 of 20 AI analyses used" +
-
-      "</p>" +
-
-      '<div class="progress">' +
-
-      '<span style="width:60%"></span>' +
-
-      "</div>" +
-
-      "</div>";
+      );
 
 
     /* =======================================================
@@ -904,16 +876,7 @@
       "</a>" +
 
 
-      /*
-       * Settings
-       */
-      '<a class="dropdown-item" href="profile.html#settings">' +
 
-      '<i class="fa-solid fa-gear"></i>' +
-
-      "Settings" +
-
-      "</a>" +
 
 
       /*
