@@ -24,52 +24,58 @@
     var certsContainer = document.getElementById("suggestedCertsList");
     var advisorNoteEl = document.getElementById("advisorNote");
 
+    var jobTitle = "Data Scientist & AI Engineer";
+    var detectedSkills = [];
+    var planData = null;
+    var hasResume = false;
+
     try {
       // 1. Fetch latest resume info
       var resumeRes = await apiFetch("/resumes/latest");
-      if (!resumeRes || !resumeRes.ok) {
-        window.App.toast("Please upload a resume first to view your improvement plan.", "warning");
-        return;
-      }
-      var resumeData = await resumeRes.json();
+      if (resumeRes && resumeRes.ok) {
+        hasResume = true;
+        var resumeData = await resumeRes.json();
 
-      // 2. Fetch latest resume analysis
-      var analysisRes = await apiFetch("/resumes/latest/analysis");
-      var skillsPayload = {};
-      var jobTitle = "Data Scientist & AI Engineer";
-      var detectedSkills = [];
+        // 2. Fetch latest resume analysis
+        var analysisRes = await apiFetch("/resumes/latest/analysis");
+        var skillsPayload = {};
 
-      if (analysisRes && analysisRes.ok) {
-        var analysisData = await analysisRes.json();
-        skillsPayload = parseJson(analysisData.skills, {});
-        if (typeof skillsPayload === "object" && skillsPayload !== null && !Array.isArray(skillsPayload)) {
-          jobTitle = skillsPayload.job_title || jobTitle;
-          detectedSkills = skillsPayload.technical || [];
-        } else if (Array.isArray(skillsPayload)) {
-          detectedSkills = skillsPayload;
+        if (analysisRes && analysisRes.ok) {
+          var analysisData = await analysisRes.json();
+          skillsPayload = parseJson(analysisData.skills, {});
+          if (typeof skillsPayload === "object" && skillsPayload !== null && !Array.isArray(skillsPayload)) {
+            jobTitle = skillsPayload.job_title || jobTitle;
+            detectedSkills = skillsPayload.technical || [];
+          } else if (Array.isArray(skillsPayload)) {
+            detectedSkills = skillsPayload;
+          }
         }
-      }
 
-      // Update Page Subtitle
-      var planLead = document.getElementById("planLead");
-      if (planLead) {
-        planLead.textContent = "Tailored 6-month career growth roadmap optimized for " + jobTitle + " roles.";
-      }
-
-      // 3. Fetch live AI Improvement Plan from Agent
-      var planRes = await apiFetch("/resumes/latest/improvement");
-      var planData = null;
-
-      if (planRes && planRes.ok) {
-        try {
-          planData = await planRes.json();
-        } catch (e) {
-          planData = null;
+        // 3. Fetch live AI Improvement Plan from Agent
+        var planRes = await apiFetch("/resumes/latest/improvement");
+        if (planRes && planRes.ok) {
+          try {
+            planData = await planRes.json();
+          } catch (e) {
+            planData = null;
+          }
+        }
+      } else {
+        if (window.App && window.App.toast) {
+          window.App.toast("Upload your resume to personalize your improvement plan!", "info");
         }
       }
 
       if (!planData) {
         planData = getPlanForDomain(jobTitle, detectedSkills);
+      }
+
+      // Update Page Subtitle
+      var planLead = document.getElementById("planLead");
+      if (planLead) {
+        planLead.textContent = hasResume
+          ? "Tailored 6-month career growth roadmap optimized for " + jobTitle + " roles."
+          : "Sample 6-month career growth roadmap for " + jobTitle + " (Upload your resume to personalize).";
       }
 
       var missingSkills = planData.missing_skills || planData.missingSkills || [];

@@ -91,7 +91,8 @@ Return ONLY a valid JSON object matching this schema:
                         }
                     ],
                     temperature=0.2,
-                    max_tokens=1500
+                    max_tokens=1500,
+                    timeout=8.0
                 )
                 content = response.choices[0].message.content.strip()
                 content = content.replace("```json", "").replace("```", "").strip()

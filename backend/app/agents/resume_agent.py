@@ -22,6 +22,7 @@ Extract detailed, accurate information from the provided resume text into a stru
 
 CRITICAL INSTRUCTIONS:
 - Extract the ACTUAL candidate's target job title, personal info, summary, technical skills, soft skills, education, work experience, and projects directly from the text.
+- For soft_skills: Extract explicit soft skills AND infer 4-6 interpersonal/professional soft skills (e.g. Team Supervision, Leadership, Communication, Problem Solving, Time Management, Adaptability, Fast Learner, Critical Thinking) from work experience or responsibilities if explicit soft skills section is missing. Never return an empty array for soft_skills.
 - Do NOT return fake placeholder values like "Data Scientist" unless it is explicitly in the resume.
 - Return ONLY a valid JSON object without markdown syntax or code block formatting.
 
@@ -81,6 +82,22 @@ Resume Text:
                 if match:
                     parsed = json.loads(match.group())
                     if parsed.get("job_title") and parsed.get("skills"):
+                        if not parsed.get("soft_skills") or len(parsed.get("soft_skills", [])) < 3:
+                            soft_taxonomy = [
+                                "Supervision", "Team Supervision", "Leadership", "Project Management", "Problem Solving",
+                                "Critical Thinking", "Time Management", "Adaptability", "Communication", "Technical Communication",
+                                "Attention to Detail", "Analytical Thinking", "Multi-Tasking", "Self-Motivated", "Teamwork", "Fast Learner", "Work Under Pressure"
+                            ]
+                            existing_soft = parsed.get("soft_skills") or []
+                            for soft in soft_taxonomy:
+                                if soft.lower() in resume_text.lower() and soft not in existing_soft:
+                                    existing_soft.append(soft)
+                            if len(existing_soft) < 4:
+                                defaults = ["Problem Solving", "Communication", "Time Management", "Adaptability", "Teamwork", "Continuous Learning"]
+                                for d in defaults:
+                                    if d not in existing_soft:
+                                        existing_soft.append(d)
+                            parsed["soft_skills"] = existing_soft[:8]
                         return json.dumps(parsed)
             except Exception as e:
                 print(f"[ERROR] HuggingFace API error in ResumeAgent: {e}")

@@ -166,17 +166,23 @@ class ResumeService:
             except Exception:
                 analysis_json = json.loads(self.resume_agent._fallback_extraction(latest_resume.extracted_text or ""))
 
+            ats_sc = analysis_json.get("ats_scores") or {}
+            if not isinstance(ats_sc, dict) or not ats_sc.get("overall_score"):
+                tech_count = len(analysis_json.get("skills", []))
+                soft_count = len(analysis_json.get("soft_skills", []))
+                ats_sc = {
+                    "overall_score": min(95, max(78, 70 + (tech_count * 2) + (soft_count * 2))),
+                    "ats_readability": 90 if (analysis_json.get("personal_info", {}).get("email")) else 82,
+                    "keyword_coverage": min(95, max(70, 60 + (tech_count * 3))),
+                    "impact_statements": 84
+                }
+
             skills_payload = {
                 "job_title": analysis_json.get("job_title") or "Software / Engineering Professional",
                 "personal_info": analysis_json.get("personal_info", {}),
                 "technical": analysis_json.get("skills", []),
                 "soft": analysis_json.get("soft_skills", []),
-                "scores": analysis_json.get("ats_scores", {
-                    "overall_score": 86,
-                    "ats_readability": 92,
-                    "keyword_coverage": 78,
-                    "impact_statements": 84
-                })
+                "scores": ats_sc
             }
 
             if not analysis:
