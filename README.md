@@ -697,7 +697,7 @@ Consider using a `.env` file and adding it to `.gitignore`.
 From the `backend` directory:
 
 ```bash
-uvicorn main:app --reload
+uvicorn uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 The FastAPI server will start locally.
